@@ -116,6 +116,7 @@ input[type="number"].input{width:76px}
 .page-head p{margin:4px 0 0;font-size:11.5px;color:var(--muted)}
 .eyebrow{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:6px}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .grid-2-heavy{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
 .mt-14{margin-top:14px}
 .mb-14{margin-bottom:14px}
@@ -132,7 +133,7 @@ input[type="number"].input{width:76px}
 .card-head .side .seg button{padding:4px 8px;font-size:10px}
 
 /* ---------- KPIs ---------- */
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .kpi{
   position:relative;overflow:hidden;min-width:0;padding:14px 15px;border-radius:var(--radius);
   background:linear-gradient(180deg,rgba(20,33,54,.92),rgba(13,22,38,.94));
@@ -167,6 +168,7 @@ input[type="number"].input{width:76px}
 .alert-chip:hover{border-color:rgba(255,74,61,.7)}
 .alert-chip.period{border-color:rgba(167,139,250,.42);background:rgba(167,139,250,.1);color:#d6c9ff}
 .alert-chip.sleep{border-color:rgba(110,168,254,.4);background:rgba(110,168,254,.1);color:#c3dbff}
+.alert-chip.rpe{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.12);color:#ddd1ff}
 .alert-chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 .alerts-empty{font-size:11px;color:var(--muted-2);padding:2px 0 10px}
 
@@ -230,6 +232,7 @@ tr.clickable{cursor:pointer}
 .scale .bar{height:8px;width:164px;border-radius:5px;border:1px solid rgba(255,255,255,.06)}
 .scale .bar.fatigue{background:linear-gradient(90deg,rgb(22,58,42),rgb(35,110,74),rgb(166,133,44),rgb(226,111,36),rgb(223,65,58),rgb(214,38,72))}
 .scale .bar.sleep{background:linear-gradient(90deg,rgb(214,38,72),rgb(226,111,36),rgb(176,141,44),rgb(74,160,104),rgb(47,208,122))}
+.scale .bar.rpe{background:linear-gradient(90deg,rgb(48,42,92),rgb(92,76,168),rgb(136,112,224),rgb(196,174,255))}
 
 /* ---------- Jugadoras ---------- */
 .jugadoras-layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:14px;align-items:start}
@@ -258,7 +261,7 @@ tr.clickable{cursor:pointer}
 .detail-head h2{font-size:18px;margin:0;font-weight:800;letter-spacing:-.01em}
 .detail-head .sub{font-size:10.5px;color:var(--muted-2);margin-top:2px}
 .detail-head .side{margin-left:auto;display:flex;align-items:center;gap:8px}
-.mini-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.mini-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .mini-kpi{padding:11px 12px;border-radius:11px;border:1px solid var(--border-soft);background:rgba(20,33,54,.55);min-width:0}
 .mini-kpi .label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted-2);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini-kpi .value{font-size:18px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -394,6 +397,7 @@ pre.code{
 }
 @media (max-width:1020px){
   .grid-2,.grid-2-heavy{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
   .jugadoras-layout{grid-template-columns:1fr}
   .player-list{max-height:300px}
   .topbar{height:auto;flex-wrap:wrap;padding:10px 14px;gap:10px}
@@ -567,6 +571,9 @@ function fatigueRgb(v){ return stopColor(v==null?0:v, FATIGUE_STOPS); }
 function fatigueColor(v){ return rgbStr(fatigueRgb(v)); }
 function sleepRgb(v){ return stopColor(v==null?0:v, SLEEP_STOPS); }
 function sleepColor(v){ return rgbStr(sleepRgb(v)); }
+const RPE_STOPS = [[1,[48,42,92]],[4,[92,76,168]],[7,[136,112,224]],[10,[196,174,255]]];
+function rpeRgb(v){ return stopColor(v==null?0:v, RPE_STOPS); }
+function rpeColor(v){ return rgbStr(rpeRgb(v)); }
 function sleepLabel(v){ return ['','Muy mala','Mala','Regular','Buena','Muy buena'][v] || ''; }
 const ACCENT_RGB=[255,122,26], BLUE_RGB=[110,168,254], VIOLET_RGB=[167,139,250], RED_RGB=[255,74,61], GREEN_RGB=[47,208,122], MUTED_RGB=[154,170,193];
 function pillFatigue(v){
@@ -578,6 +585,11 @@ function pillSleep(v){
   if(v==null) return '<span class="muted">—</span>';
   const rgb = sleepRgb(v);
   return `<span class="pill" style="background:${rgbaStr(rgb,.22)};color:${rgbStr(rgb)};filter:brightness(1.5)">${v}</span>`;
+}
+function pillRpe(v){
+  if(v==null) return '<span class="muted">—</span>';
+  const rgb = rpeRgb(v);
+  return `<span class="pill" style="background:${rgbaStr(rgb,.28)};color:#e4dcff;filter:brightness(1.08)">${v}</span>`;
 }
 
 /* ------------------------------ Datos de demo --------------------------- */
@@ -633,13 +645,17 @@ function buildDemo(){
         if(p.story==='sleep') sleep = 2;
         if(p.story==='knee'){ discomfort = 1; note = 'Dolor en la rodilla derecha'; fatigue = Math.max(fatigue,6); }
       }
+      // RPE: esfuerzo percibido del entrenamiento/partido del día anterior (1-10).
+      let rpe = clamp(Math.round(fatigue*0.82 + (rand()-.5)*2.0 + (load>0.4?0.7:0)), 1, 10);
+      if(back===0 && p.story==='fatigue') rpe = 9;
+      if(back===0 && p.story==='sleep') rpe = 6;
       const period = p.ranges.some(([a,b])=> date>=a && date<=b) ? 1 : 0;
       const hour = 7 + Math.floor(rand()*3);
       const minute = Math.floor(rand()*60);
       entries.push({
         playerName:p.name, playerId:p.id, date,
         timeMs:new Date(`${date}T${pad(hour)}:${pad(minute)}:00`).getTime(),
-        fatigue:clamp(Math.round(fatigue),1,10), sleep:clamp(Math.round(sleep),1,5),
+        fatigue:clamp(Math.round(fatigue),1,10), rpe, sleep:clamp(Math.round(sleep),1,5),
         discomfort, discomfortNote:discomfort?note:'', period
       });
     });
@@ -758,12 +774,13 @@ function parseDiscomfort(value){
   if(/^(1|true)$/.test(s)) return {flag:1, note:''};
   return {flag:1, note:raw};
 }
-const FIELD_KEYS = ['timestamp','player','fatigue','discomfort','note','sleep','period'];
-const FIELD_LABELS = {ignore:'Ignorar', timestamp:'Fecha / hora', player:'Jugadora', fatigue:'Fatiga física', discomfort:'Molestias', note:'Detalle de molestia', sleep:'Calidad del sueño', period:'Regla'};
+const FIELD_KEYS = ['timestamp','player','fatigue','rpe','discomfort','note','sleep','period'];
+const FIELD_LABELS = {ignore:'Ignorar', timestamp:'Fecha / hora', player:'Jugadora', fatigue:'Fatiga física', rpe:'RPE / esfuerzo percibido', discomfort:'Molestias', note:'Detalle de molestia', sleep:'Calidad del sueño', period:'Regla'};
 const FIELD_EXACT = [
   ['timestamp', ['marca temporal','marca de tiempo','fecha y hora','fecha de envio','fecha de envio del formulario','timestamp','fecha']],
   ['player', ['nombre y apellidos','nombre completo','nombre jugadora','nombre de la jugadora','jugadora','nombre','deportista','quien eres']],
   ['note', ['detalle de la molestia','detalle molestia','detalle','que molestia','descripcion de la molestia','descripcion molestia','explica la molestia','describe la molestia','observaciones','notas','comentario','cual']],
+  ['rpe', ['rpe','esfuerzo percibido','rpe esfuerzo percibido','esfuerzo percibido rpe','esfuerzo']],
   ['fatigue', ['fatiga fisica','fatiga fisica 1 10','fatiga','nivel de fatiga','cansancio','fatiga muscular']],
   ['sleep', ['calidad del sueno','calidad de sueno','calidad sueno','calidad del sueno 1 5','sueno','calidad del descanso','descanso']],
   ['discomfort', ['tienes alguna molestia','alguna molestia','tienes molestias','molestias','molestia','tienes algun dolor','dolor']],
@@ -778,6 +795,8 @@ function detectField(header){
   if(/regla|menstrua|periodo/.test(n)) return 'period';
   if(/detalle|describe|descripcion|observ|nota|comentario|explica/.test(n)) return 'note';
   if(/molest|dolor/.test(n)) return 'discomfort';
+  // RPE antes que fatiga: la pregunta de RPE suele mencionar "entrenamiento/partido".
+  if(/\brpe\b|esfuerzo percibido|esfuerzo|como de duro/.test(n)) return 'rpe';
   // La fatiga se comprueba antes que el sueño: hay formularios que mencionan el sueño
   // dentro de la pregunta de fatiga ("no relacionado con el sueño").
   if(/fatig|cansad|cansancio|fisic|entrenamiento|partido|esfuerzo|recupera|energia/.test(n)) return 'fatigue';
@@ -821,7 +840,7 @@ function requireColumns(mapping){ return mapping.includes('timestamp') && mappin
 /* -------------------------------- Estado -------------------------------- */
 const LS_KEY = 'huddle7.wellness.v1';
 const LS_CACHE = 'huddle7.wellness.cache.v1';
-const DEFAULT_THRESHOLDS = {fatigueHigh:8, sleepLow:2, discomfort:true, period:false};
+const DEFAULT_THRESHOLDS = {fatigueHigh:8, sleepLow:2, rpeHigh:8, discomfort:true, period:false};
 function defaultState(){
   return {
     view:'equipo', range:14, metric:'fatiga',
@@ -974,6 +993,7 @@ function dailyTeam(days){
     return {
       date, list, n:list.length,
       fatigue:mean(list.map(e=>e.fatigue)),
+      rpe:mean(list.map(e=>e.rpe)),
       sleep:mean(list.map(e=>e.sleep)),
       discomfort:list.filter(e=>e.discomfort===1).length,
       period:list.filter(e=>e.period===1).length
@@ -990,6 +1010,7 @@ function rangeStats(){
   const disList = list.filter(e=>e.discomfort===1);
   const periodList = list.filter(e=>e.period===1);
   const lowSleep = list.filter(e=>e.sleep!=null && e.sleep<=state.thresholds.sleepLow).length;
+  const rpeList = list.filter(e=>e.rpe!=null);
   const activeDays = days.filter(d=>list.some(e=>e.date===d));
   const periodAvg = mean(activeDays.map(d=>list.filter(e=>e.date===d && e.period===1).length));
   let prev = null;
@@ -998,14 +1019,17 @@ function rangeStats(){
     const pEnd = addDays(start,-1);
     const pStart = addDays(pEnd,-(n-1));
     const plist = visibleEntries().filter(e=>e.date>=pStart && e.date<=pEnd);
-    if(plist.length) prev = {fatigue:mean(plist.map(e=>e.fatigue)), sleep:mean(plist.map(e=>e.sleep))};
+    if(plist.length) prev = {fatigue:mean(plist.map(e=>e.fatigue)), sleep:mean(plist.map(e=>e.sleep)), rpe:mean(plist.map(e=>e.rpe))};
   }
   return {
     days, start, end, n:list.length,
     players:uniq(list.map(e=>e.playerId)).length,
     fatigue:mean(list.map(e=>e.fatigue)),
+    rpe:mean(list.map(e=>e.rpe)),
     sleep:mean(list.map(e=>e.sleep)),
     fatigueN, sleepN, lowSleep,
+    rpeN:rpeList.length,
+    highRpePct: rpeList.length ? rpeList.filter(e=>e.rpe>=state.thresholds.rpeHigh).length/rpeList.length : null,
     lowSleepPct: sleepN ? lowSleep/sleepN : null,
     discomfortPct: list.length ? disList.length/list.length : null,
     discomfortN: disList.length,
@@ -1084,6 +1108,8 @@ function alertsFor(day){
   for(const e of visibleEntries().filter(x=>x.date===day)){
     if(e.fatigue!=null && e.fatigue>=th.fatigueHigh)
       out.push({type:'fatigue', playerId:e.playerId, text:`${e.playerName}: fatiga ${e.fatigue}/10`, sev:e.fatigue});
+    if(e.rpe!=null && e.rpe>=th.rpeHigh)
+      out.push({type:'rpe', playerId:e.playerId, text:`${e.playerName}: RPE ${e.rpe}/10`, sev:e.rpe-0.5});
     if(e.sleep!=null && e.sleep<=th.sleepLow)
       out.push({type:'sleep', playerId:e.playerId, text:`${e.playerName}: sueño ${e.sleep}/5`, sev:10-e.sleep});
     if(th.discomfort && e.discomfort===1)
@@ -1138,7 +1164,7 @@ function applyMapping(opts={}){
   if(!requireColumns(mapping)){ toast('Asigna al menos las columnas de fecha y jugadora.','err'); return; }
   const idx = f => mapping.indexOf(f);
   const iTs=idx('timestamp'), iPlayer=idx('player'), iFat=idx('fatigue'), iSleep=idx('sleep'),
-        iDis=idx('discomfort'), iNote=idx('note'), iPer=idx('period');
+        iDis=idx('discomfort'), iNote=idx('note'), iPer=idx('period'), iRpe=idx('rpe');
   // Si el formulario cambia de pregunta de nombre, puede quedar una columna antigua y otra nueva.
   const playerFallbacks = mapping.map((f,i)=> f==='player' && i!==iPlayer ? i : -1).filter(i=>i>=0);
   const byKey = new Map();
@@ -1154,6 +1180,7 @@ function applyMapping(opts={}){
     const di = parseDateCell(row[iTs]);
     if(!name || !di){ invalid++; continue; }
     const fatigue = iFat>=0 ? parseScore(row[iFat],1,10) : null;
+    const rpe = iRpe>=0 ? parseScore(row[iRpe],1,10) : null;
     const sleep = iSleep>=0 ? parseSleep(row[iSleep]) : null;
     let discomfort = null, note = '';
     if(iDis>=0){
@@ -1169,7 +1196,7 @@ function applyMapping(opts={}){
     const period = iPer>=0 ? parseYesNo(row[iPer]) : null;
     const e = {
       playerName:name, playerId:slug(name), date:di.date, timeMs:di.timeMs||0,
-      fatigue, sleep, discomfort, discomfortNote:note, period
+      fatigue, rpe, sleep, discomfort, discomfortNote:note, period
     };
     const key = e.playerId+'|'+e.date;
     const prev = byKey.get(key);
@@ -1320,35 +1347,35 @@ function loadCSVText(text, label){
 }
 
 /* ------------------------- Datos de ejemplo CSV ------------------------- */
-const SAMPLE_CSV = `Marca temporal,Nombre,Fatiga física (1-10),¿Tienes alguna molestia?,Detalle de la molestia,Calidad del sueño (1-5),¿Tienes la regla?
-20/11/2026 08:12:00,Lucía Ferrer,5,,,4,No
-20/11/2026 08:20:00,Marta Sanz,4,,,4,Sí
-20/11/2026 08:31:00,Paula Ortiz,6,Sí,"Molestia en tobillo izquierdo",3,No
-20/11/2026 09:02:00,Alba Ruiz,7,Sí,"Dolor en rodilla derecha",2,No
-21/11/2026 08:05:00,Lucía Ferrer,7,,,3,No
-21/11/2026 08:15:00,Marta Sanz,5,,,4,No
-21/11/2026 08:24:00,Paula Ortiz,8,Sí,"Carga en lumbares",3,No
-21/11/2026 08:41:00,Alba Ruiz,7,Sí,"Dolor en rodilla derecha",2,No
-22/11/2026 08:03:00,Lucía Ferrer,9,,,2,No
-22/11/2026 08:19:00,Marta Sanz,4,,,5,No
-22/11/2026 08:28:00,Paula Ortiz,6,,,,4,No
-22/11/2026 08:35:00,Alba Ruiz,8,Sí,"Dolor en rodilla derecha",2,Sí
-23/11/2026 08:11:00,Lucía Ferrer,8,,,3,No
-23/11/2026 08:26:00,Marta Sanz,3,,,4,No
-23/11/2026 08:33:00,Paula Ortiz,5,,,4,No
-23/11/2026 08:47:00,Alba Ruiz,6,,,3,No
-24/11/2026 08:07:00,Lucía Ferrer,7,,,3,No
-24/11/2026 08:18:00,Marta Sanz,4,,,4,No
-24/11/2026 08:29:00,Paula Ortiz,4,,,5,No
-24/11/2026 08:39:00,Alba Ruiz,5,,,4,Sí
-25/11/2026 08:02:00,Lucía Ferrer,8,,,2,No
-25/11/2026 08:14:00,Marta Sanz,5,,,4,No
-25/11/2026 08:27:00,Paula Ortiz,4,,,4,No
-25/11/2026 08:45:00,Alba Ruiz,5,Sí,"Molestia en tobillo izquierdo",3,No
-26/11/2026 08:06:00,Lucía Ferrer,9,,,2,No
-26/11/2026 08:16:00,Marta Sanz,4,,,4,No
-26/11/2026 08:30:00,Paula Ortiz,5,,,3,No
-26/11/2026 08:44:00,Alba Ruiz,6,Sí,"Dolor en rodilla derecha",3,No`;
+const SAMPLE_CSV = `Marca temporal,Nombre,Fatiga física (1-10),¿Tienes alguna molestia?,Detalle de la molestia,Calidad del sueño (1-5),¿Tienes la regla?,RPE (1-10)
+20/11/2026 08:12:00,Lucía Ferrer,5,,,4,No,5
+20/11/2026 08:20:00,Marta Sanz,4,,,4,Sí,4
+20/11/2026 08:31:00,Paula Ortiz,6,Sí,"Molestia en tobillo izquierdo",3,No,6
+20/11/2026 09:02:00,Alba Ruiz,7,Sí,"Dolor en rodilla derecha",2,No,7
+21/11/2026 08:05:00,Lucía Ferrer,7,,,3,No,7
+21/11/2026 08:15:00,Marta Sanz,5,,,4,No,5
+21/11/2026 08:24:00,Paula Ortiz,8,Sí,"Carga en lumbares",3,No,8
+21/11/2026 08:41:00,Alba Ruiz,7,Sí,"Dolor en rodilla derecha",2,No,7
+22/11/2026 08:03:00,Lucía Ferrer,9,,,2,No,8
+22/11/2026 08:19:00,Marta Sanz,4,,,5,No,4
+22/11/2026 08:28:00,Paula Ortiz,6,,,,4,No,6
+22/11/2026 08:35:00,Alba Ruiz,8,Sí,"Dolor en rodilla derecha",2,Sí,8
+23/11/2026 08:11:00,Lucía Ferrer,8,,,3,No,8
+23/11/2026 08:26:00,Marta Sanz,3,,,4,No,3
+23/11/2026 08:33:00,Paula Ortiz,5,,,4,No,5
+23/11/2026 08:47:00,Alba Ruiz,6,,,3,No,6
+24/11/2026 08:07:00,Lucía Ferrer,7,,,3,No,7
+24/11/2026 08:18:00,Marta Sanz,4,,,4,No,4
+24/11/2026 08:29:00,Paula Ortiz,4,,,5,No,4
+24/11/2026 08:39:00,Alba Ruiz,5,,,4,Sí,5
+25/11/2026 08:02:00,Lucía Ferrer,8,,,2,No,8
+25/11/2026 08:14:00,Marta Sanz,5,,,4,No,5
+25/11/2026 08:27:00,Paula Ortiz,4,,,4,No,4
+25/11/2026 08:45:00,Alba Ruiz,5,Sí,"Molestia en tobillo izquierdo",3,No,5
+26/11/2026 08:06:00,Lucía Ferrer,9,,,2,No,8
+26/11/2026 08:16:00,Marta Sanz,4,,,4,No,4
+26/11/2026 08:30:00,Paula Ortiz,5,,,3,No,5
+26/11/2026 08:44:00,Alba Ruiz,6,Sí,"Dolor en rodilla derecha",3,No,6`;
 
 /* =========================================================================
    Render · cabecera y navegación
@@ -1433,6 +1460,7 @@ function renderEquipo(){
   const th = state.thresholds;
   const fatDiff = (st.prev && st.prev.fatigue!=null && st.fatigue!=null) ? st.fatigue - st.prev.fatigue : null;
   const sleepDiff = (st.prev && st.prev.sleep!=null && st.sleep!=null) ? st.sleep - st.prev.sleep : null;
+  const rpeDiff = (st.prev && st.prev.rpe!=null && st.rpe!=null) ? st.rpe - st.prev.rpe : null;
   const spanLabel = state.range==='all' ? `${st.days.length} días de historial` : `Últimos ${st.days.length} días`;
   const tomasInRange = tomaDaysIn(st.days).length;
   const dayList = visibleEntries().filter(e=>e.date===day);
@@ -1443,6 +1471,7 @@ function renderEquipo(){
   const kpis = `
     <div class="kpis">
       ${kpiCard('Fatiga media', `${numDec(st.fatigue)}<small>/10</small>`, `${deltaPill(fatDiff,'down')}<span>${st.n} respuestas · ${st.players} jugadoras</span>`)}
+      ${kpiCard('RPE medio', `${numDec(st.rpe)}<small>/10</small>`, st.rpeN ? `${deltaPill(rpeDiff,'down')}<span>Esfuerzo percibido · ${st.rpeN} respuestas · alto (≥${th.rpeHigh}): ${pct(st.highRpePct)}</span>` : '<span>Aún sin respuestas con RPE</span>')}
       ${kpiCard('Calidad del sueño', `${numDec(st.sleep)}<small>/5</small>`, `${deltaPill(sleepDiff,'up')}<span>Noches malas (≤${th.sleepLow}): ${pct(st.lowSleepPct)}</span>`)}
       ${kpiCard('Molestias', `${pct(st.discomfortPct)}`, `<span>${st.discomfortPlayers} jugadoras · ${st.discomfortN} respuestas</span>`)}
       ${kpiCard('Con la regla', `${pct(st.periodPct)}`, `<span>${st.periodPlayers} jugadoras · ${st.periodN} respuestas</span>`)}
@@ -1460,10 +1489,14 @@ function renderEquipo(){
     </div>
     ${kpis}
     ${parteDelDiaCard(day)}
-    <div class="grid-2 mb-14">
+    <div class="grid-3 mb-14">
       <div class="card">
         <div class="card-head"><div><h3>Fatiga media del equipo</h3><div class="hint">Cada punto es una toma (día con respuesta). 1 = fresca · 10 = agotada · umbral ${th.fatigueHigh}.</div></div></div>
         <div class="chart" data-chart="team-fatigue"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>RPE medio del equipo</h3><div class="hint">Esfuerzo percibido del día anterior (1 = suave · 10 = máximo). Cada punto es una toma · umbral ${th.rpeHigh}.</div></div></div>
+        <div class="chart" data-chart="team-rpe"></div>
       </div>
       <div class="card">
         <div class="card-head"><div><h3>Calidad del sueño del equipo</h3><div class="hint">Cada punto es una toma. 1 = muy mala · 5 = muy buena · umbral ${th.sleepLow}.</div></div></div>
@@ -1492,16 +1525,17 @@ function parteDelDiaCard(day){
       return a.p.name.localeCompare(b.p.name,'es');
     });
   const alertHTML = alerts.length
-    ? `<div class="alerts">${alerts.map(a=>`<button type="button" class="alert-chip ${a.type==='period'?'period':a.type==='sleep'?'sleep':''}" data-action="open-player" data-player="${esc(a.playerId)}" title="Abrir ficha"><i class="dot"></i>${esc(a.text)}</button>`).join('')}</div>`
+    ? `<div class="alerts">${alerts.map(a=>`<button type="button" class="alert-chip ${a.type==='period'?'period':a.type==='sleep'?'sleep':a.type==='rpe'?'rpe':''}" data-action="open-player" data-player="${esc(a.playerId)}" title="Abrir ficha"><i class="dot"></i>${esc(a.text)}</button>`).join('')}</div>`
     : `<div class="alerts-empty">Sin alertas con los umbrales actuales.${missing.length?' '+missing.length+' sin responder en esta toma.':''}</div>`;
   const rowHTML = rows.map(({p,e})=>{
     const avatar = `<span class="avatar">${esc(initials(p.name))}</span>`;
-    if(!e) return `<tr class="muted"><td><div class="name-cell">${avatar}<span>${esc(p.name)}</span></div></td><td colspan="4">Sin respuesta</td><td class="num">—</td></tr>`;
+    if(!e) return `<tr class="muted"><td><div class="name-cell">${avatar}<span>${esc(p.name)}</span></div></td><td colspan="5">Sin respuesta</td><td class="num">—</td></tr>`;
     const note = e.discomfort===1 ? `<span class="tag tag-yes" title="${esc(e.discomfortNote||'Sí')}">${esc((e.discomfortNote||'Sí').slice(0,38))}</span>` : (e.discomfort===0 ? '<span class="tag tag-no">No</span>' : '<span class="muted">—</span>');
     const period = e.period===1 ? '<span class="tag tag-period">Sí</span>' : (e.period===0 ? '<span class="muted">No</span>' : '<span class="muted">—</span>');
     return `<tr class="clickable" data-action="open-player" data-player="${esc(p.id)}">
       <td><div class="name-cell">${avatar}<span>${esc(p.name)}</span></div></td>
       <td>${pillFatigue(e.fatigue)}</td>
+      <td>${pillRpe(e.rpe)}</td>
       <td>${pillSleep(e.sleep)}</td>
       <td>${note}</td>
       <td>${period}</td>
@@ -1521,7 +1555,7 @@ function parteDelDiaCard(day){
     ${alertHTML}
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Jugadora</th><th>Fatiga</th><th>Sueño</th><th>Molestias</th><th>Regla</th><th>Hora</th></tr></thead>
+        <thead><tr><th>Jugadora</th><th>Fatiga</th><th>RPE</th><th>Sueño</th><th>Molestias</th><th>Regla</th><th>Hora</th></tr></thead>
         <tbody>${rowHTML}</tbody>
       </table>
     </div>
@@ -1529,7 +1563,7 @@ function parteDelDiaCard(day){
 }
 
 function heatmapCard(days){
-  const metrics = [['fatiga','Fatiga'],['sueno','Sueño'],['molestias','Molestias'],['regla','Regla']];
+  const metrics = [['fatiga','Fatiga'],['rpe','RPE'],['sueno','Sueño'],['molestias','Molestias'],['regla','Regla']];
   const seg = `<div class="seg">${metrics.map(([v,l])=>`<button type="button" data-action="metric" data-metric="${v}" class="${state.metric===v?'is-active':''}">${l}</button>`).join('')}</div>`;
   return `<div class="card mb-14">
     <div class="card-head">
@@ -1579,6 +1613,9 @@ function heatmapHTML(days){
       if(metric==='fatiga'){
         if(e.fatigue!=null){ const rgb = fatigueRgb(e.fatigue); bg = rgbaStr(rgb,.42); content = String(e.fatigue); tip += `\nFatiga ${e.fatigue}/10`; }
         else tip += '\nFatiga sin dato';
+      }else if(metric==='rpe'){
+        if(e.rpe!=null){ const rgb = rpeRgb(e.rpe); bg = rgbaStr(rgb,.55); content = String(e.rpe); tip += `\nRPE ${e.rpe}/10`; }
+        else tip += '\nRPE sin dato';
       }else if(metric==='sueno'){
         if(e.sleep!=null){ const rgb = sleepRgb(e.sleep); bg = rgbaStr(rgb,.42); content = String(e.sleep); tip += `\nSueño ${e.sleep}/5 (${sleepLabel(e.sleep)})`; }
         else tip += '\nSueño sin dato';
@@ -1602,6 +1639,7 @@ function heatmapLegend(){
   const dot = (color,label) => `<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};margin-right:5px"></i>${label}</span>`;
   const box = (bg,label,extra='') => `<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${bg};margin-right:5px;${extra}"></i>${label}</span>`;
   if(m==='fatiga') return `<div class="scale"><span>1 fresca</span><span class="bar fatigue"></span><span>10 agotada</span>${box('rgba(255,255,255,.06)','Sin respuesta')}</div>`;
+  if(m==='rpe') return `<div class="scale"><span>1 suave</span><span class="bar rpe"></span><span>10 durísimo</span>${box('rgba(255,255,255,.06)','Sin dato')}</div>`;
   if(m==='sueno') return `<div class="scale"><span>1 muy mala</span><span class="bar sleep"></span><span>5 muy buena</span>${box('rgba(255,255,255,.06)','Sin respuesta')}</div>`;
   if(m==='molestias') return `<div class="scale">${dot('rgba(255,74,61,.9)','Con molestia')}${box('rgba(255,255,255,.09)','Sin molestia')}${box('rgba(255,255,255,.03)','Sin respuesta','border:1px dashed rgba(255,255,255,.16)')}</div>`;
   return `<div class="scale">${dot('rgba(167,139,250,.9)','Con la regla')}${box('rgba(255,255,255,.09)','Sin regla')}${box('rgba(255,255,255,.03)','Sin respuesta','border:1px dashed rgba(255,255,255,.16)')}</div>`;
@@ -1614,6 +1652,7 @@ function resumenCard(st){
     return {
       p, n:list.length,
       fatigue:mean(list.map(e=>e.fatigue)),
+      rpe:mean(list.map(e=>e.rpe)),
       sleep:mean(list.map(e=>e.sleep)),
       dis:list.filter(e=>e.discomfort===1).length,
       per:[...periodDaySet(p)].filter(d=>d>=st.start && d<=st.end).length,
@@ -1624,6 +1663,7 @@ function resumenCard(st){
       <td><div class="name-cell"><span class="avatar">${esc(initials(r.p.name))}</span><span>${esc(r.p.name)}</span></div></td>
       <td class="num">${r.n}</td>
       <td>${r.fatigue!=null?pillFatigue(Math.round(r.fatigue))+` <span class="muted num">${num1(r.fatigue)}</span>`:'<span class="muted">—</span>'}</td>
+      <td>${r.rpe!=null?pillRpe(Math.round(r.rpe))+` <span class="muted num">${num1(r.rpe)}</span>`:'<span class="muted">—</span>'}</td>
       <td>${r.sleep!=null?pillSleep(Math.round(r.sleep))+` <span class="muted num">${num1(r.sleep)}</span>`:'<span class="muted">—</span>'}</td>
       <td class="num">${r.dis?`<span class="tag tag-yes">${r.dis}</span>`:'<span class="muted">0</span>'}</td>
       <td class="num">${r.per?`<span class="tag tag-period">${r.per}</span>`:'<span class="muted">0</span>'}</td>
@@ -1633,7 +1673,7 @@ function resumenCard(st){
   return `<div class="card">
     <div class="card-head"><div><h3>Resumen por jugadora</h3><div class="hint">Periodo seleccionado · pulsa una fila para ver su ficha</div></div></div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Jugadora</th><th>Resp.</th><th>Fatiga media</th><th>Sueño medio</th><th>Molestias</th><th>Días regla</th><th>Última</th><th>Evolución</th></tr></thead>
+      <thead><tr><th>Jugadora</th><th>Resp.</th><th>Fatiga media</th><th>RPE medio</th><th>Sueño medio</th><th>Molestias</th><th>Días regla</th><th>Última</th><th>Evolución</th></tr></thead>
       <tbody>${body}</tbody>
     </table></div>
   </div>`;
@@ -1678,6 +1718,7 @@ function renderJugadoras(){
 function playerDetailHTML(p, st){
   const list = p.entries.filter(e=>e.date>=st.start && e.date<=st.end);
   const fatigue = mean(list.map(e=>e.fatigue));
+  const rpe = mean(list.map(e=>e.rpe));
   const sleep = mean(list.map(e=>e.sleep));
   const dis = list.filter(e=>e.discomfort===1);
   const perDays = Array.from(periodDaySet(p)).filter(d=>d>=st.start && d<=st.end).length;
@@ -1696,22 +1737,33 @@ function playerDetailHTML(p, st){
       <div class="mini-kpis">
         ${miniKpi('Respuestas', String(list.length), 'en el periodo')}
         ${miniKpi('Fatiga media', `${numDec(fatigue)}<small>/10</small>`, trend!=null?deltaPill(trend,'down')+' vs 7 d':'sin comparación')}
+        ${miniKpi('RPE medio', `${numDec(rpe)}<small>/10</small>`, 'esfuerzo percibido')}
         ${miniKpi('Sueño medio', `${numDec(sleep)}<small>/5</small>`, 'calidad percibida')}
         ${miniKpi('Molestias', String(dis.length), dis.length?'registradas':'ninguna')}
         ${miniKpi('Días de regla', String(perDays), 'en el periodo')}
       </div>
     </div>
-    <div class="card mb-14">
-      <div class="card-head">
-        <div><h3>Fatiga por tomas</h3><div class="hint">Cada punto es una toma (día con respuesta). Zonas: verde 1–4 · amarillo 5–6 · naranja 7–8 · rojo 9–10</div></div>
-        <div class="side"><label class="check"><input type="checkbox" data-action="compare-team" ${state.compareTeam?'checked':''}> Media del equipo</label></div>
+    <div class="grid-2 mb-14">
+      <div class="card">
+        <div class="card-head">
+          <div><h3>Fatiga por tomas</h3><div class="hint">Cada punto es una toma (día con respuesta). Zonas: verde 1–4 · amarillo 5–6 · naranja 7–8 · rojo 9–10</div></div>
+          <div class="side"><label class="check"><input type="checkbox" data-action="compare-team" ${state.compareTeam?'checked':''}> Media del equipo</label></div>
+        </div>
+        <div class="chart" data-chart="player-fatigue"></div>
+        <div class="legend">
+          <span><i style="background:#ff7a1a"></i>Fatiga</span>
+          <span><i style="background:rgba(167,139,250,.55)"></i>Día de regla</span>
+          <span><i style="background:transparent;border:1.5px solid #ff4a3d;border-radius:50%"></i>Molestia</span>
+          ${state.compareTeam?'<span><span class="dash"></span>Media del equipo</span>':''}
+        </div>
       </div>
-      <div class="chart" data-chart="player-fatigue"></div>
-      <div class="legend">
-        <span><i style="background:#ff7a1a"></i>Fatiga</span>
-        <span><i style="background:rgba(167,139,250,.55)"></i>Día de regla</span>
-        <span><i style="background:transparent;border:1.5px solid #ff4a3d;border-radius:50%"></i>Molestia</span>
-        ${state.compareTeam?'<span><span class="dash"></span>Media del equipo</span>':''}
+      <div class="card">
+        <div class="card-head"><div><h3>RPE por tomas</h3><div class="hint">Esfuerzo percibido del día anterior · 1 = suave · 10 = durísimo · umbral ${state.thresholds.rpeHigh}</div></div></div>
+        <div class="chart" data-chart="player-rpe"></div>
+        <div class="legend">
+          <span><i style="background:#a78bfa"></i>RPE</span>
+          <span><span class="dash"></span>Umbral ${state.thresholds.rpeHigh}</span>
+        </div>
       </div>
     </div>
     <div class="grid-2 mb-14">
@@ -1832,8 +1884,10 @@ function mountCharts(){
     let svg = '';
     try{
       if(kind==='team-fatigue') svg = teamChartSVG(w,'fatigue');
+      else if(kind==='team-rpe') svg = teamChartSVG(w,'rpe');
       else if(kind==='team-sleep') svg = teamChartSVG(w,'sleep');
       else if(kind==='player-fatigue'){ const p = currentPlayer(); if(p) svg = playerFatigueSVG(w,p); }
+      else if(kind==='player-rpe'){ const p = currentPlayer(); if(p) svg = playerRpeSVG(w,p); }
       else if(kind==='player-sleep'){ const p = currentPlayer(); if(p) svg = playerSleepSVG(w,p); }
     }catch(err){ console.error(err); svg=''; }
     host.innerHTML = svg || '<div class="chart-empty">Sin datos suficientes para esta gráfica.</div>';
@@ -1844,22 +1898,27 @@ function teamChartSVG(width, metric){
   // Solo tomas: días en los que hubo alguna respuesta. Los días sin formulario no se dibujan.
   const daily = dailyTeam(rangeDays).filter(d=>d.n>0);
   const days = daily.map(d=>d.date);
-  const values = daily.map(d=> metric==='fatigue' ? d.fatigue : d.sleep);
+  const cfg = metric==='fatigue'
+    ? {field:'fatigue', max:10, min:1, ticks:[2,4,6,8,10], rgb:ACCENT_RGB, threshold:state.thresholds.fatigueHigh, label:'Fatiga media', unit:10}
+    : metric==='rpe'
+      ? {field:'rpe', max:10, min:1, ticks:[2,4,6,8,10], rgb:VIOLET_RGB, threshold:state.thresholds.rpeHigh, label:'RPE medio', unit:10}
+      : {field:'sleep', max:5, min:1, ticks:[1,2,3,4,5], rgb:BLUE_RGB, threshold:state.thresholds.sleepLow, label:'Sueño medio', unit:5};
+  const values = daily.map(d=> d[cfg.field]);
   if(!values.some(v=>v!=null)) return '';
   const H = 236, padL = 34, padR = 14, padT = 18, padB = 30;
   const W = Math.max(320, width);
   const plotW = W-padL-padR, plotH = H-padT-padB;
-  const yMax = metric==='fatigue' ? 10 : 5, yMin = 1;
+  const yMax = cfg.max, yMin = cfg.min;
   const n = days.length;
   const step = n>1 ? plotW/(n-1) : plotW;
   const x = i => padL + (n>1 ? i*step : plotW/2);
   const y = v => padT + (1-((v-yMin)/(yMax-yMin)))*plotH;
-  const rgb = metric==='fatigue' ? ACCENT_RGB : BLUE_RGB;
+  const rgb = cfg.rgb;
   const color = rgbStr(rgb);
-  const ticks = metric==='fatigue' ? [2,4,6,8,10] : [1,2,3,4,5];
-  const threshold = metric==='fatigue' ? state.thresholds.fatigueHigh : state.thresholds.sleepLow;
+  const ticks = cfg.ticks;
+  const threshold = cfg.threshold;
   const gradId = 'grad-'+metric;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${metric==='fatigue'?'Fatiga media del equipo':'Calidad del sueño del equipo'}">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${cfg.label} del equipo">`;
   s += `<defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${rgbaStr(rgb,.32)}"/><stop offset="1" stop-color="${rgbaStr(rgb,0)}"/></linearGradient></defs>`;
   ticks.forEach(t=>{
     const yy = y(t);
@@ -1892,7 +1951,7 @@ function teamChartSVG(width, metric){
     if(!d.n) return;
     const left = Math.max(padL, n>1 ? x(i)-step/2 : padL);
     const widthRect = Math.max(6, Math.min(colW, W-padR-left));
-    const tip = `${fmtDay(d.date)}\n${metric==='fatigue'?'Fatiga media':'Sueño medio'}: ${num1(metric==='fatigue'?d.fatigue:d.sleep)}${d.n?'/'+(metric==='fatigue'?10:5):''}\n${d.n} respuestas`;
+    const tip = `${fmtDay(d.date)}\n${cfg.label}: ${num1(d[cfg.field])}${d.n?'/'+cfg.unit:''}\n${d.n} respuestas`;
     s += `<rect x="${left.toFixed(1)}" y="${padT}" width="${widthRect.toFixed(1)}" height="${plotH}" fill="transparent" data-tip="${esc(tip).replace(/\n/g,'&#10;')}"/>`;
   });
   s += '</svg>';
@@ -2016,6 +2075,58 @@ function playerSleepSVG(width, p){
     const e = byDate.get(d);
     if(!e) return;
     const tip = `${fmtDay(d)}\nSueño: ${e.sleep!=null?e.sleep+'/5 ( '+sleepLabel(e.sleep)+' )':'sin dato'}`;
+    const left = Math.max(padL, n>1 ? x(i)-step/2 : padL);
+    const widthRect = Math.max(8, Math.min(n>1?step:plotW, W-padR-left));
+    s += `<rect x="${left.toFixed(1)}" y="${padT}" width="${widthRect.toFixed(1)}" height="${plotH}" fill="transparent" data-tip="${esc(tip).replace(/\n/g,'&#10;')}"/>`;
+  });
+  s += '</svg>';
+  return s;
+}
+
+function playerRpeSVG(width, p){
+  const days = tomaDaysInRange();
+  if(!days.length) return '';
+  const H = 250, padL = 34, padR = 14, padT = 16, padB = 30;
+  const W = Math.max(320, width);
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const n = days.length;
+  const step = n>1 ? plotW/(n-1) : plotW;
+  const x = i => padL + (n>1 ? i*step : plotW/2);
+  const y = v => padT + (1-((v-1)/9))*plotH;
+  const byDate = new Map(p.entries.map(e=>[e.date,e]));
+  const threshold = state.thresholds.rpeHigh;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="RPE de ${esc(p.name)}">`;
+  [2,4,6,8,10].forEach(t=>{
+    const yy = y(t);
+    s += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="rgba(255,255,255,.055)"/>`;
+    s += `<text x="${padL-7}" y="${(yy+3.5).toFixed(1)}" text-anchor="end" font-size="9" fill="#71839b">${t}</text>`;
+  });
+  const labelSet = new Set(xLabelIndices(n,8));
+  days.forEach((d,i)=>{
+    if(!labelSet.has(i)) return;
+    const anchor = i===0 ? 'start' : (i===n-1 ? 'end' : 'middle');
+    s += `<text x="${x(i).toFixed(1)}" y="${H-10}" text-anchor="${anchor}" font-size="9" fill="#71839b">${fmtDay(d)}</text>`;
+  });
+  const ty = y(threshold);
+  s += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${W-padR}" y2="${ty.toFixed(1)}" stroke="rgba(167,139,250,.5)" stroke-dasharray="4 4"/>`;
+  s += `<text x="${W-padR}" y="${(ty-5).toFixed(1)}" text-anchor="end" font-size="8.5" fill="#9aaac1">umbral ${threshold}</text>`;
+  const pts = [];
+  days.forEach((d,i)=>{ const e = byDate.get(d); if(e && e.rpe!=null) pts.push([x(i), y(e.rpe), e]); });
+  if(pts.length){
+    s += `<defs><linearGradient id="prgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(167,139,250,.28)"/><stop offset="1" stop-color="rgba(167,139,250,0)"/></linearGradient></defs>`;
+    const base = y(1);
+    const area = `M ${pts[0][0].toFixed(1)} ${base.toFixed(1)} L ` + pts.map(([a,b])=>`${a.toFixed(1)} ${b.toFixed(1)}`).join(' L ') + ` L ${pts[pts.length-1][0].toFixed(1)} ${base.toFixed(1)} Z`;
+    s += `<path d="${area}" fill="url(#prgrad)"/>`;
+    s += `<polyline points="${pts.map(([a,b])=>`${a.toFixed(1)},${b.toFixed(1)}`).join(' ')}" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach(([a,b,e])=>{
+      const rgb = rpeRgb(e.rpe);
+      s += `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="3.1" fill="#0b1421" stroke="${rgbStr(rgb)}" stroke-width="1.9"/>`;
+    });
+  }
+  days.forEach((d,i)=>{
+    const e = byDate.get(d);
+    if(!e) return;
+    const tip = `${fmtDay(d)}\nRPE: ${e.rpe!=null?e.rpe+'/10':'sin dato'}`;
     const left = Math.max(padL, n>1 ? x(i)-step/2 : padL);
     const widthRect = Math.max(8, Math.min(n>1?step:plotW, W-padR-left));
     s += `<rect x="${left.toFixed(1)}" y="${padT}" width="${widthRect.toFixed(1)}" height="${plotH}" fill="transparent" data-tip="${esc(tip).replace(/\n/g,'&#10;')}"/>`;
@@ -2199,12 +2310,14 @@ function previewRowHTML(row, mapping){
   const name = titleName(String(val('player')==null?'':val('player')).trim());
   const dt = parseDateCell(val('timestamp'));
   const fat = parseScore(val('fatigue'),1,10);
+  const rpe = parseScore(val('rpe'),1,10);
   const slp = parseSleep(val('sleep'));
   const dis = parseDiscomfort(val('discomfort'));
   const per = parseYesNo(val('period'));
   const parts = [`<b>${esc(name||'—')}</b>`];
   if(dt) parts.push(fmtDay(dt.date,{wd:false,yr:true}));
   if(fat!=null) parts.push(`fatiga ${fat}/10`);
+  if(rpe!=null) parts.push(`RPE ${rpe}/10`);
   if(slp!=null) parts.push(`sueño ${slp}/5`);
   if(dis.flag!=null) parts.push(dis.flag ? `molestia: ${esc((dis.note||'sí').slice(0,42))}` : 'molestia: no');
   if(per!=null) parts.push(`regla: ${per?'sí':'no'}`);
@@ -2253,10 +2366,14 @@ function mappingCardHTML(){
 function thresholdsCardHTML(){
   const th = state.thresholds;
   return `<div class="card">
-    <div class="card-head"><div><h3>Umbrales de aviso</h3><div class="hint">Se usan en el parte del día y en las alertas.</div></div></div>
+    <div class="card-head"><div><h3>Umbrales de aviso</h3><div class="hint">Se usan en el parte de la toma y en las alertas.</div></div></div>
     <div class="field-row">
       <div>Fatiga alta (avisa desde)<div class="desc">Escala 1–10</div></div>
       <input class="input" type="number" min="5" max="10" step="1" value="${th.fatigueHigh}" data-action="threshold" data-key="fatigueHigh">
+    </div>
+    <div class="field-row">
+      <div>RPE alto (avisa desde)<div class="desc">Esfuerzo percibido · escala 1–10</div></div>
+      <input class="input" type="number" min="4" max="10" step="1" value="${th.rpeHigh}" data-action="threshold" data-key="rpeHigh">
     </div>
     <div class="field-row">
       <div>Sueño bajo (avisa hasta)<div class="desc">Escala 1–5</div></div>
@@ -2519,7 +2636,7 @@ document.addEventListener('change', ev=>{
     const key = el.dataset.key;
     let v = Number(el.value);
     if(Number.isNaN(v)) return;
-    v = key==='fatigueHigh' ? clamp(Math.round(v),5,10) : clamp(Math.round(v),1,4);
+    v = key==='fatigueHigh' ? clamp(Math.round(v),5,10) : key==='rpeHigh' ? clamp(Math.round(v),4,10) : clamp(Math.round(v),1,4);
     state.thresholds[key] = v;
     saveSettings(); render();
     return;

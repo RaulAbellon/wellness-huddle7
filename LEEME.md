@@ -3,7 +3,7 @@
 Panel independiente para ver de forma gráfica las respuestas del formulario wellness de
 las jugadoras: **fatiga física, molestias, calidad del sueño y regla**.
 
-- **Versión:** 0.6 (26/11/2026) · publicada
+- **Versión:** 0.7 (14/12/2026) · publicada
 - **Tecnología:** un único `index.html` (HTML + CSS + JavaScript, sin librerías externas).
 - **Coste:** 0 €. No hay servidor propio ni base de datos en la nube.
 - **Estilo:** tema oscuro, interfaz en español, sin emojis, alineado con Huddle7.
@@ -36,26 +36,29 @@ Las jugadoras responden la **mañana siguiente a cada sesión o partido**, no to
 El panel trabaja con **tomas**: cada día con respuestas es una toma. Los días en los que no
 se envía el formulario no existen como dato (no cuentan como ausencias ni bajan las medias).
 
-- **KPIs del periodo**: fatiga media, calidad del sueño, % de molestias, % de respuestas con
-  la regla y participación en la última toma, con comparación con el periodo anterior.
-- **Parte de la toma**: quién ha respondido en una toma concreta, sus valores, hora de
-  respuesta y quién no ha respondido. Se navega de toma en toma (‹ ›), no por días naturales.
-  Incluye avisos automáticos (fatiga alta, sueño bajo, molestias y, si se activa, regla).
-- **Evolución del equipo**: dos gráficas de líneas con una **toma por punto**, fatiga media y
-  sueño medio, con umbrales.
-- **Mapa del equipo por tomas**: matriz jugadora × toma con cambio de métrica (fatiga, sueño,
-  molestias, regla). Una celda = una jugadora en una toma; al pulsarla se abre su ficha.
-- **Resumen por jugadora**: respuestas, medias, molestias, días de regla, última respuesta y
-  una mini-evolución.
+- **KPIs del periodo**: fatiga media, **RPE medio** (esfuerzo percibido), calidad del sueño,
+  % de molestias, % de respuestas con la regla y participación en la última toma, con
+  comparación con el periodo anterior.
+- **Parte de la toma**: quién ha respondido en una toma concreta, sus valores (incluido el
+  RPE), hora de respuesta y quién no ha respondido. Se navega de toma en toma (‹ ›), no por
+  días naturales. Incluye avisos automáticos (fatiga alta, RPE alto, sueño bajo, molestias y,
+  si se activa, regla).
+- **Evolución del equipo**: tres gráficas de líneas con una **toma por punto**: fatiga media,
+  RPE medio y sueño medio, con sus umbrales.
+- **Mapa del equipo por tomas**: matriz jugadora × toma con cambio de métrica (fatiga, RPE,
+  sueño, molestias, regla). Una celda = una jugadora en una toma; al pulsarla se abre su ficha.
+- **Resumen por jugadora**: respuestas, fatiga media, RPE medio, sueño medio, molestias, días
+  de regla, última respuesta y una mini-evolución.
 
 ### Jugadoras
 
 - Lista con buscador, resumen y mini-gráfica de cada jugadora.
-- Ficha individual: KPIs, **fatiga por tomas** con zonas de color, marcas de molestia y días de
-  regla, `media del equipo` opcional, **calidad del sueño** en barras (una barra por toma),
-  historial de molestias y tarjeta de **ciclo menstrual**: calendario mensual con **punto rojo**
-  en los días con la regla (si entre dos «sí» hay un día sin respuesta, se asume que seguía y
-  también se marca), además de último inicio, ciclo medio y próxima estimación.
+- Ficha individual: KPIs (incluido RPE medio), **fatiga por tomas** con zonas de color, marcas
+  de molestia y días de regla, `media del equipo` opcional, **RPE por tomas**, **calidad del
+  sueño** en barras (una barra por toma), historial de molestias y tarjeta de **ciclo
+  menstrual**: calendario mensual con **punto rojo** en los días con la regla (si entre dos
+  «sí» hay un día sin respuesta, se asume que seguía y también se marca), además de último
+  inicio, ciclo medio y próxima estimación.
 
 ### Datos
 
@@ -183,6 +186,7 @@ No hay una conexión automática gratuita y sencilla. Opciones:
 | Fecha / hora | `Marca temporal`, `Fecha`, `Timestamp` |
 | Jugadora | `Nombre`, `Jugadora`, `Nombre y apellidos` |
 | Fatiga física | `Fatiga física (1-10)`, `Fatiga`, `Nivel de fatiga`, y preguntas tipo «Indica cómo de cansada te encuentras físicamente…» |
+| RPE | `RPE`, `RPE (como de duro fue el entrenamiento…)`, `Esfuerzo percibido` |
 | Molestias | `¿Tienes alguna molestia?`, `Molestias`, `Dolor` (admite Sí/No o texto libre) |
 | Detalle de molestia | `Detalle de la molestia`, `¿Qué molestia?`, `Observaciones` |
 | Calidad del sueño | `Calidad del sueño (1-5)`, `Sueño`, `Descanso` |
@@ -191,6 +195,10 @@ No hay una conexión automática gratuita y sencilla. Opciones:
 Reglas de lectura:
 
 - **Fatiga**: primer número entre 1 y 10.
+- **RPE**: primer número entre 1 y 10 (acepta las opciones tipo `1 (como si estuviese en el
+  sofá)` … `10 (No podía hacer más)`). Es el esfuerzo percibido del entrenamiento/partido del
+  día anterior. Si la columna aún no tiene respuestas, el panel lo indica («Aún sin respuestas
+  con RPE») y muestra «—»; aparece automáticamente cuando llegan las primeras.
 - **Sueño**: número entre 1 y 5; también acepta textos tipo «Muy mala … Muy buena».
 - **Molestias**: sí/no; y si el formulario admite texto libre, cualquier respuesta que no sea
   «No», «Ninguna» o similar se cuenta como molestia y el texto se guarda como detalle
@@ -217,6 +225,7 @@ Si creas o revisas el formulario, con estos campos el panel funciona sin tocar e
 4. **¿Qué molestia?** (texto, solo si la anterior es Sí).
 5. **Calidad del sueño** (escala 1-5).
 6. **¿Tienes la regla?** (Sí / No).
+7. **RPE** (escala 1-10: «¿Cómo de duro fue el entrenamiento o partido de ayer?»).
 
 `Marca temporal` la añade Google Forms automáticamente.
 
@@ -344,6 +353,10 @@ internas de desarrollo y no forman parte del sitio publicado.
 
 ## 12. Historial de versiones
 
+- **0.7 (14/12/2026)** — nueva métrica **RPE** (esfuerzo percibido del entrenamiento/partido
+  del día anterior): KPI del equipo, tercera gráfica de evolución, métrica del mapa, columna en
+  el parte de la toma y en el resumen, RPE medio y gráfica propia en la ficha por jugadora, y
+  umbral/aviso de RPE alto configurable.
 - **0.6 (26/11/2026)** — si entre dos «sí» de la regla hay un día sin respuesta, se asume que
   seguía con la regla: ese día también aparece con punto rojo en el calendario (y en las bandas
   de la gráfica de fatiga). Si respondió «no», se respeta.
