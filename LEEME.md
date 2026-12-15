@@ -3,7 +3,7 @@
 Panel independiente para ver de forma gráfica las respuestas del formulario wellness de
 las jugadoras: **fatiga física, molestias, calidad del sueño y regla**.
 
-- **Versión:** 0.7 (14/12/2026) · publicada
+- **Versión:** 0.7.1 (15/12/2026) · publicada
 - **Tecnología:** un único `index.html` (HTML + CSS + JavaScript, sin librerías externas).
 - **Coste:** 0 €. No hay servidor propio ni base de datos en la nube.
 - **Estilo:** tema oscuro, interfaz en español, sin emojis, alineado con Huddle7.
@@ -353,6 +353,10 @@ internas de desarrollo y no forman parte del sitio publicado.
 
 ## 12. Historial de versiones
 
+- **0.7.1 (15/12/2026)** — versión visible en **Datos → Equipo y datos** y número de versión
+  en el enlace de equipo: si el navegador tenía el panel antiguo en caché, un enlace nuevo
+  fuerza la descarga de la versión actual (el botón «Actualizar» solo recarga los datos, no el
+  código del panel; para eso hay que recargar la página con Ctrl+F5).
 - **0.7 (14/12/2026)** — nueva métrica **RPE** (esfuerzo percibido del entrenamiento/partido
   del día anterior): KPI del equipo, tercera gráfica de evolución, métrica del mapa, columna en
   el parte de la toma y en el resumen, RPE medio y gráfica propia en la ficha por jugadora, y

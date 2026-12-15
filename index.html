@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="color-scheme" content="dark">
 <title>Wellness · Huddle7</title>
 <style>
@@ -443,6 +444,7 @@ pre.code{
 
 <script>
 'use strict';
+const PANEL_VERSION = '0.7.1';
 /* =========================================================================
    Wellness · Huddle7 — panel independiente de seguimiento diario
    Datos 100% locales: demo, CSV o Google Sheets (Apps Script / CSV publicado)
@@ -543,6 +545,8 @@ function decodeFuente(value){
 function buildShareLink(){
   const base = location.href.split('#')[0].split('?')[0];
   const params = new URLSearchParams();
+  // La versión en la URL fuerza al navegador a descargar el panel nuevo en vez de la caché.
+  params.set('v', PANEL_VERSION);
   if(state.sourceUrl) params.set('fuente', encodeFuente(state.sourceUrl));
   const team = state.teamName || teamLabel();
   if(team) params.set('equipo', team);
@@ -2404,6 +2408,7 @@ function configCardHTML(){
     <div class="field-row"><div>Jugadoras detectadas</div><span class="num">${state.players.length}</span></div>
     <div class="field-row"><div>Nombres unificados</div><span class="num">${Object.keys(state.playerAliases||{}).length}</span></div>
     <div class="field-row"><div>Fuente actual</div><span class="num">${esc(state.source==='demo'?'Datos de ejemplo':state.source==='sheet'?'Google Sheets':'CSV')}</span></div>
+    <div class="field-row"><div>Versión del panel</div><span class="num">${PANEL_VERSION}</span></div>
     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
       <button type="button" class="btn" data-action="export-json">Exportar JSON</button>
       <button type="button" class="btn" data-action="load-demo">Volver a demo</button>
