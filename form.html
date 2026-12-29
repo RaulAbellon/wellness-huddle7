@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b12">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="description" content="Formulario confidencial de wellness de tu equipo. Solo lo ve el cuerpo técnico.">
+<title>Wellness · Huddle7</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101a2a'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='900' text-anchor='middle' fill='%23ff7a1a'%3EH7%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070b12; --bg-2:#0b121e; --surface:#101a2a; --surface-2:#142136; --surface-3:#1a2a44;
+  --border:#263650; --border-soft:rgba(38,52,77,.68);
+  --text:#eef4fc; --muted:#9aaac1; --muted-2:#8496ad;
+  --accent:#ff7a1a; --accent-2:#ff4a3d; --accent-soft:rgba(255,122,26,.13);
+  --green:#2fd07a; --green-soft:rgba(47,208,122,.12); --green-text:#8ff0bd;
+  --danger:#ff9a90; --danger-soft:rgba(255,74,61,.13);
+  --info:#8fbaff; --info-soft:rgba(110,168,254,.12);
+  --warn:#ffd166; --warn-soft:rgba(255,197,61,.11);
+  --radius:18px; --radius-sm:12px;
+  --font:"Segoe UI",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 18px 44px rgba(0,0,0,.3);
+  font-family:var(--font);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--text); font-size:16px; line-height:1.5;
+  font-family:var(--font); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-wrap:break-word;
+  background:
+    radial-gradient(900px 480px at 50% -140px, rgba(255,122,26,.15), transparent 70%),
+    radial-gradient(700px 420px at 100% 0%, rgba(255,74,61,.07), transparent 65%),
+    var(--bg);
+}
+::selection{background:rgba(255,122,26,.32);color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Barra superior ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30; border-bottom:1px solid var(--border-soft);
+  background:rgba(7,11,18,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-inner{max-width:720px;margin:0 auto;min-height:56px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{
+  width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;
+  font-size:12px;font-weight:900;letter-spacing:-.02em;color:#ffd6b6;
+  border:1px solid rgba(255,122,26,.45);
+  background:linear-gradient(145deg,rgba(255,122,26,.3),rgba(255,74,61,.14));
+  box-shadow:0 8px 18px rgba(255,74,61,.14), inset 0 1px 0 rgba(255,255,255,.09);
+}
+.brand-name{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.brand-name span{color:var(--accent);font-weight:800}
+.brand-pill{
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;
+  border:1px solid rgba(255,122,26,.3);background:var(--accent-soft);
+  font-size:9.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#ffbe8a;
+  white-space:nowrap;
+}
+.top-chip{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  padding:5px 9px;border-radius:999px;border:1px solid var(--border-soft);
+  background:rgba(16,26,42,.68);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.02em;
+}
+.top-chip-ico{display:inline-flex;width:13px;height:13px}
+.top-chip-ico svg{width:13px;height:13px}
+@media (max-width:379px){.top-chip-text{display:none}.top-chip{padding:5px 7px}}
+
+/* ---------- Estructura ---------- */
+.app{
+  width:100%;max-width:640px;margin:0 auto;
+  padding:16px 14px calc(36px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:14px;
+}
+.view{display:flex;flex-direction:column;gap:14px;animation:rise .28s ease both}
+.card{
+  background:linear-gradient(180deg,rgba(20,33,54,.94),rgba(16,26,42,.94));
+  border:1px solid var(--border-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+@media (min-width:601px){
+  .app{padding:26px 20px 48px;gap:16px;max-width:660px}
+  .view{gap:16px}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:20px 18px 18px}
+.hero::before{
+  content:"";position:absolute;inset:-60% 35% auto -20%;height:220px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,122,26,.16),transparent);
+}
+.hero > *{position:relative}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffb27a;
+}
+.kicker::before{content:"";width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.hero h1,.panel h1{
+  margin:9px 0 0;font-size:clamp(24px,6.2vw,31px);line-height:1.12;letter-spacing:-.025em;font-weight:800;
+  overflow-wrap:anywhere;
+}
+.hero h1:focus,.panel h1:focus{outline:none}
+.hero-intro{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55;white-space:pre-line;max-width:56ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-chip{
+  display:inline-flex;align-items:center;gap:9px;min-width:0;max-width:100%;
+  padding:7px 11px 7px 8px;border:1px solid var(--border-soft);border-radius:13px;
+  background:rgba(7,11,18,.44);
+}
+.meta-ico{
+  width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;
+  color:#ffb27a;background:var(--accent-soft);border:1px solid rgba(255,122,26,.22);
+}
+.meta-ico svg{width:15px;height:15px}
+.meta-txt{display:flex;flex-direction:column;min-width:0}
+.meta-label{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+.meta-value{font-size:13px;font-weight:700;line-height:1.25;color:var(--text);overflow-wrap:anywhere}
+.meta-sub{font-size:11px;font-weight:600;color:var(--muted);line-height:1.35;margin-top:1px}
+.hero-banners{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+
+/* ---------- Avisos ---------- */
+.banner{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:13px;
+  border:1px solid var(--border-soft);background:rgba(7,11,18,.4);
+  font-size:12.5px;line-height:1.45;color:var(--muted);
+}
+.banner svg{width:16px;height:16px;flex:none;margin-top:1px}
+.banner > span{min-width:0}
+.banner-info{background:var(--info-soft);border-color:rgba(110,168,254,.28);color:#cfe2ff}
+.banner-info svg{color:var(--info)}
+.banner-demo{background:var(--accent-soft);border-color:rgba(255,122,26,.3);color:#ffd8bd}
+.banner-demo svg{color:#ffb27a}
+.banner-closed{background:var(--warn-soft);border-color:rgba(255,197,61,.28);color:#ffe9b8}
+.banner-closed svg{color:var(--warn)}
+.alert{
+  display:flex;align-items:flex-start;gap:9px;margin:14px 0 0;padding:11px 12px;border-radius:13px;
+  border:1px solid rgba(255,74,61,.36);background:var(--danger-soft);color:#ffd9d5;
+  font-size:13px;line-height:1.45;
+}
+.alert:focus{outline:2px solid #ffb4ab;outline-offset:2px}
+.alert-ico{display:inline-flex;flex:none;color:var(--danger);margin-top:1px}
+.alert-ico svg{width:17px;height:17px}
+.alert-body{flex:1;min-width:0}
+.alert-text{margin:0;font-weight:600}
+.alert-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+
+/* ---------- Formulario ---------- */
+.form-card{padding:2px 16px 18px}
+.fields{display:flex;flex-direction:column}
+.field{
+  min-width:0;margin:0;padding:16px 0;border:0;border-bottom:1px solid rgba(38,52,77,.55);
+  background:transparent;
+}
+.field.is-last{border-bottom:0;padding-bottom:6px}
+.field-label{
+  display:block;margin:0 0 5px;padding:0;font-size:15px;font-weight:700;line-height:1.35;color:var(--text);
+}
+.field-label-text{overflow-wrap:anywhere}
+.badge{
+  display:inline-block;vertical-align:2px;margin-left:7px;padding:2px 7px;border-radius:999px;
+  font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1.5;white-space:nowrap;
+}
+.badge-req{color:#ffbe8a;background:rgba(255,122,26,.12);border:1px solid rgba(255,122,26,.3)}
+.badge-opt{color:var(--muted);background:rgba(154,170,193,.08);border:1px solid rgba(154,170,193,.18)}
+.field-help{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.45;white-space:pre-line}
+.field-error{
+  display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;color:var(--danger);
+  font-size:12.5px;font-weight:600;line-height:1.4;
+}
+.field-error::before{
+  content:"!";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;color:#ffc4bd;background:rgba(255,74,61,.2);border:1px solid rgba(255,74,61,.48);
+}
+.field-error[hidden]{display:none}
+
+/* Elección (escala y sí/no) */
+.choices{display:grid;gap:7px;margin-top:2px}
+.choices-scale{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
+.choices-yesno{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice-btn{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.choice-input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.choice-face{
+  display:flex;align-items:center;justify-content:center;min-height:46px;padding:7px 5px;
+  border:1px solid var(--border);border-radius:12px;background:rgba(7,11,18,.5);
+  color:var(--text);font-size:14.5px;font-weight:700;line-height:1.1;text-align:center;
+  transition:border-color .15s,background .15s,color .15s,box-shadow .15s;
+}
+.choice-btn:hover .choice-face{border-color:rgba(255,122,26,.45);background:rgba(26,42,68,.72)}
+.choice-input:checked + .choice-face{
+  border-color:rgba(255,122,26,.85);color:#fff;
+  background:linear-gradient(180deg,rgba(255,122,26,.26),rgba(255,74,61,.14));
+  box-shadow:0 0 0 1px rgba(255,122,26,.5),0 8px 18px rgba(255,74,61,.14);
+}
+.choice-input:focus-visible + .choice-face{outline:2px solid #ffcfab;outline-offset:2px}
+.choice-label{display:block;overflow-wrap:anywhere}
+.scale-ends{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:var(--muted);font-size:11px;font-weight:600;line-height:1.35}
+.scale-ends span:last-child{text-align:right}
+
+/* Slider de escala */
+.range-wrap{display:flex;align-items:center;gap:10px;margin-top:2px}
+.range{flex:1 1 auto;width:100%;min-width:0;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+.range:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.range-value{
+  flex:none;min-width:84px;text-align:center;padding:8px 9px;border-radius:11px;
+  border:1px solid var(--border);background:rgba(7,11,18,.5);
+  font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.range-value.is-answered{border-color:rgba(255,122,26,.55);background:var(--accent-soft);color:#ffd0ab}
+.range-value.is-empty{color:var(--muted);font-weight:600;font-size:11.5px}
+
+/* Controles de texto */
+.input{
+  display:block;width:100%;min-height:48px;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--border);background:rgba(7,11,18,.56);color:var(--text);
+  font-size:16px;line-height:1.45;outline:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.input::placeholder{color:#6f8199;opacity:1}
+.input:hover{border-color:rgba(154,170,193,.45)}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,122,26,.18);background:rgba(7,11,18,.78)}
+.input[aria-invalid="true"]{border-color:rgba(255,122,61,.9);box-shadow:0 0 0 3px rgba(255,74,61,.14)}
+textarea.input{min-height:112px;resize:vertical}
+.select-wrap{position:relative}
+.select-wrap select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer}
+.select-arrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);display:flex;width:18px;height:18px;color:var(--muted);pointer-events:none}
+.select-arrow svg{width:18px;height:18px}
+
+/* Pie del formulario */
+.form-foot{display:flex;flex-direction:column;gap:12px;padding-top:16px;margin-top:2px;border-top:1px solid var(--border-soft)}
+.form-hint{margin:-2px 0 0;text-align:center;color:var(--muted-2);font-size:11.5px;line-height:1.5}
+.privacy{
+  display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:14px;
+  border:1px solid rgba(47,208,122,.24);
+  background:linear-gradient(180deg,rgba(47,208,122,.09),rgba(16,26,42,.36));
+}
+.privacy-ico{
+  flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  color:var(--green-text);background:var(--green-soft);border:1px solid rgba(47,208,122,.28);
+}
+.privacy-ico svg{width:16px;height:16px}
+.privacy-body{min-width:0}
+.privacy-title{display:block;font-size:13px;font-weight:800;color:#d7fbe7;line-height:1.35}
+.privacy-text{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+
+/* Botones */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 17px;border-radius:13px;border:1px solid transparent;
+  font-size:14.5px;font-weight:800;letter-spacing:.005em;line-height:1.2;text-align:center;
+  transition:transform .06s,background .15s,border-color .15s,box-shadow .15s,opacity .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid #ffd0ab;outline-offset:2px}
+.btn:disabled{opacity:.62;cursor:default;transform:none}
+.btn-primary{
+  color:#1d0e03;background:linear-gradient(180deg,#ff9038,#ff6a1f 55%,#ff4a3d);
+  box-shadow:0 12px 26px rgba(255,74,61,.24),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.btn-primary:hover:not(:disabled){background:linear-gradient(180deg,#ffa04c,#ff7828 55%,#ff5b45)}
+.btn-ghost{background:rgba(20,33,54,.82);border-color:var(--border);color:var(--text)}
+.btn-ghost:hover:not(:disabled){border-color:rgba(255,122,26,.5);background:var(--surface-3)}
+.btn-small{min-height:40px;padding:8px 13px;font-size:12.5px;border-radius:11px}
+.btn-wide{width:100%}
+.btn-spinner{
+  width:16px;height:16px;flex:none;border-radius:50%;
+  border:2px solid rgba(29,14,3,.28);border-top-color:#1d0e03;animation:spin .7s linear infinite;
+}
+.btn.is-loading .btn-send{display:none}
+
+/* ---------- Paneles de estado ---------- */
+.panel{padding:28px 20px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.panel > *{max-width:460px}
+.status-icon{
+  width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;flex:none;
+}
+.status-icon svg{width:30px;height:30px}
+.status-icon.is-error{background:var(--danger-soft);border:1px solid rgba(255,74,61,.36);color:var(--danger)}
+.status-icon.is-success{background:var(--green-soft);border:1px solid rgba(47,208,122,.4);color:#7df0b0;box-shadow:0 0 0 8px rgba(47,208,122,.05)}
+.panel-message{margin:11px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.panel-thanks{color:#dbe6f5;font-size:15px;white-space:pre-line}
+.panel-hint{margin:9px 0 0;color:var(--muted-2);font-size:12px;line-height:1.5}
+.panel-actions{display:flex;flex-direction:column;gap:9px;width:100%;max-width:320px;margin-top:18px}
+.panel-stamp{
+  display:inline-flex;align-items:center;gap:6px;margin:13px 0 0;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--border-soft);background:rgba(7,11,18,.42);color:var(--muted);font-size:11px;font-weight:600;
+}
+.panel-stamp svg{width:12px;height:12px;color:var(--green-text)}
+.success-meta{margin:12px 0 0;color:var(--muted-2);font-size:11.5px;line-height:1.5}
+
+/* ---------- Resumen en solo lectura ---------- */
+.summary-card{padding:18px 16px}
+.summary-head{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid var(--border-soft)}
+.summary-ico{
+  flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  color:#7df0b0;background:var(--green-soft);border:1px solid rgba(47,208,122,.32);
+}
+.summary-ico svg{width:18px;height:18px}
+.summary-head-txt{min-width:0}
+.summary-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.summary-stamp{margin:2px 0 0;color:var(--muted-2);font-size:11.5px;line-height:1.4}
+.answer-row{padding:13px 0;border-bottom:1px solid rgba(38,52,77,.42)}
+.answer-row:last-child{border-bottom:0;padding-bottom:4px}
+.answer-label{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);line-height:1.4}
+.answer-value{margin-top:3px;font-size:14.5px;font-weight:700;color:var(--text);line-height:1.45;overflow-wrap:anywhere}
+.answer-text{font-weight:500;white-space:pre-wrap}
+.answer-sub{margin-top:2px;font-size:11px;color:var(--muted-2);line-height:1.4}
+.answer-empty{margin-top:3px;font-size:13px;color:var(--muted-2);font-style:italic}
+.summary-thanks{margin:13px 0 0;padding-top:13px;border-top:1px solid var(--border-soft);color:var(--muted);font-size:12.5px;line-height:1.5;white-space:pre-line}
+
+/* ---------- Carga, pie y noscript ---------- */
+.loading-card{padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid rgba(154,170,193,.2);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.loading-title{margin:0;font-size:15px;font-weight:700;color:var(--text)}
+.loading-sub{margin:0;font-size:12px;color:var(--muted-2)}
+.footer{display:flex;flex-direction:column;gap:3px;text-align:center;color:var(--muted-2);font-size:11px;line-height:1.55;padding:4px 8px 0}
+.footer strong{color:var(--muted);font-weight:700}
+.noscript{padding:22px 18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.55}
+.noscript strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (min-width:601px){
+  .hero{padding:24px 24px 22px}
+  .form-card{padding:4px 22px 22px}
+  .field{padding:19px 0}
+  .summary-card{padding:22px 22px}
+  .panel{padding:36px 28px 30px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">H7</span>
+      <span class="brand-name">Huddle<span>7</span></span>
+      <span class="brand-pill">Wellness</span>
+    </div>
+    <span class="top-chip">
+      <span class="top-chip-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      <span class="top-chip-text">Confidencial</span>
+    </span>
+  </div>
+</header>
+
+<main id="app" class="app" tabindex="-1">
+  <noscript>
+    <div class="card noscript">
+      <strong>Activa JavaScript para cargar el formulario</strong>
+      Este formulario de wellness necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a abrir el enlace.
+    </div>
+  </noscript>
+</main>
+
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================================================================
+     Huddle7 · Formulario público de wellness
+     - Sin dependencias externas ni build. Todo va inline.
+     - La configuración de Supabase llega en #cfg=base64url({url,key}) o en
+       window.HUDDLE7_WELLNESS_CONFIG = { url, key }.
+     - La clave debe ser la publicable (anon/publishable). Nunca service_role.
+     - La página no guarda la clave ni el token en localStorage ni los muestra.
+     ====================================================================== */
+
+  var RPC_GET = 'get_wellness_public_form';
+  var RPC_SUBMIT = 'submit_wellness_response';
+  var REQUEST_TIMEOUT_MS = 20000;
+  var TEXT_LIMIT = { text: 300, textarea: 800 };
+  var FIELD_TYPES = { scale: true, yesno: true, select: true, number: true, text: true, textarea: true };
+  var KEY_PATTERN = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
+  var DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+  var app = document.getElementById('app');
+  var live = document.getElementById('live');
+
+  var state = {
+    mode: 'loading',
+    demo: false,
+    cfg: null,
+    token: '',
+    data: null,
+    answers: {},
+    errors: {},
+    submitting: false,
+    submitError: null,
+    success: null,
+    loadError: null,
+    demoCount: 0
+  };
+
+  /* ----------------------------------------------------------------------
+     Iconos SVG estáticos (sin emojis). Solo se usa innerHTML con estas
+     constantes propias; ningún dato del servidor pasa por innerHTML.
+     ---------------------------------------------------------------------- */
+  var ICONS = {
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.5 6.8"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8L21 20H3L12 3.8z"/><path d="M12 9.6v4.6"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r=".9" fill="currentColor" stroke="none"/></svg>',
+    refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 5.65"/><path d="M20 4.8v6.2h-6.2"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.6a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="3.3"/><path d="M22 20v-1.6a4 4 0 0 0-3-3.87"/><path d="M16 4.1a3.3 3.3 0 0 1 0 6.4"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+
+  /* ----------------------------------------------------------------------
+     Utilidades DOM
+     ---------------------------------------------------------------------- */
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        var value = attrs[key];
+        if (value === null || value === undefined || value === false) return;
+        if (key === 'class') node.className = value;
+        else if (key === 'text') node.textContent = value;
+        else if (key === 'on') {
+          Object.keys(value).forEach(function (eventName) { node.addEventListener(eventName, value[eventName]); });
+        } else if (key === 'value') node.value = String(value);
+        else if (key === 'checked') node.checked = Boolean(value);
+        else if (value === true) node.setAttribute(key, '');
+        else node.setAttribute(key, String(value));
+      });
+    }
+    append(node, children);
+    return node;
+  }
+  function append(parent, children) {
+    if (children === null || children === undefined || children === false) return;
+    if (Array.isArray(children)) {
+      children.forEach(function (child) { append(parent, child); });
+      return;
+    }
+    if (typeof children === 'string' || typeof children === 'number') {
+      parent.appendChild(document.createTextNode(String(children)));
+      return;
+    }
+    parent.appendChild(children);
+  }
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+  function icon(name, extraClass) {
+    var span = document.createElement('span');
+    span.className = 'icon' + (extraClass ? ' ' + extraClass : '');
+    span.innerHTML = ICONS[name] || ICONS.info;
+    return span;
+  }
+  function setLive(message) {
+    if (!live) return;
+    live.textContent = '';
+    window.setTimeout(function () { live.textContent = message || ''; }, 30);
+  }
+  function prefersReducedMotion() {
+    return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function focusNode(node) {
+    if (!node || typeof node.focus !== 'function') return;
+    try { node.focus({ preventScroll: true }); } catch (error) { try { node.focus(); } catch (error2) {} }
+  }
+  function focusHeading() {
+    var heading = app.querySelector('h1');
+    focusNode(heading);
+  }
+  function scrollTop() {
+    try { window.scrollTo(0, 0); } catch (error) {}
+  }
+
+  /* ----------------------------------------------------------------------
+     Utilidades de texto, fechas y números
+     ---------------------------------------------------------------------- */
+  function str(value) {
+    return value === null || value === undefined ? '' : String(value);
+  }
+  function pad2(value) {
+    return value < 10 ? '0' + value : String(value);
+  }
+  function todayDate() {
+    var now = new Date();
+    return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  }
+  function formatRoundDate(date) {
+    var value = str(date).slice(0, 10);
+    if (!DATE_PATTERN.test(value)) return value;
+    var parsed = new Date(value + 'T12:00:00');
+    if (isNaN(parsed.getTime())) return value;
+    try {
+      var text = parsed.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    } catch (error) {
+      return value;
+    }
+  }
+  function formatSubmittedAt(iso) {
+    var parsed = new Date(str(iso));
+    if (isNaN(parsed.getTime())) return '';
+    try {
+      return parsed.toLocaleString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (error) {
+      return '';
+    }
+  }
+  function fmtNum(value) {
+    var number = Number(value);
+    if (!isFinite(number)) return str(value);
+    return String(number).replace('.', ',');
+  }
+  function finiteNumber(value) {
+    if (typeof value === 'number' && isFinite(value)) return value;
+    if (typeof value === 'string' && value.trim() !== '' && isFinite(Number(value))) return Number(value);
+    return null;
+  }
+
+  /* ----------------------------------------------------------------------
+     Configuración y token
+     ---------------------------------------------------------------------- */
+  function decodeBase64Url(value) {
+    var input = str(value).replace(/-/g, '+').replace(/_/g, '/');
+    while (input.length % 4) input += '=';
+    var binary = atob(input);
+    if (typeof TextDecoder !== 'undefined') {
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+    return decodeURIComponent(Array.prototype.map.call(binary, function (char) {
+      return '%' + ('00' + char.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+  }
+  function normalizeConfigUrl(raw) {
+    var text = str(raw).trim();
+    if (!text) return '';
+    var parsed;
+    try { parsed = new URL(text); } catch (error) { return ''; }
+    var host = parsed.hostname;
+    var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]';
+    if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && isLocal)) return '';
+    var path = parsed.pathname.replace(/\/+$/, '');
+    if (path.toLowerCase().slice(-8) === '/rest/v1') path = path.slice(0, -8);
+    return parsed.origin + path;
+  }
+  function readConfig() {
+    var fromHash = null;
+    try {
+      var rawHash = str(window.location.hash).replace(/^#/, '');
+      var encoded = '';
+      if (rawHash.indexOf('cfg=') === 0) encoded = rawHash.slice(4);
+      else {
+        rawHash.split('&').forEach(function (part) {
+          if (!encoded && part.indexOf('cfg=') === 0) encoded = part.slice(4);
+        });
+      }
+      if (encoded) {
+        var decoded = JSON.parse(decodeBase64Url(decodeURIComponent(encoded)));
+        if (decoded && typeof decoded.url === 'string' && typeof decoded.key === 'string') {
+          fromHash = { url: decoded.url, key: decoded.key };
+        }
+      }
+    } catch (error) {
+      fromHash = null;
+    }
+    var fallback = window.HUDDLE7_WELLNESS_CONFIG;
+    var candidate = fromHash || (fallback && typeof fallback === 'object' ? { url: fallback.url, key: fallback.key } : null);
+    if (!candidate) return null;
+    var url = normalizeConfigUrl(candidate.url);
+    var key = str(candidate.key).trim();
+    if (!url || !key) return null;
+    return { url: url, key: key };
+  }
+
+  /* ----------------------------------------------------------------------
+     Normalización defensiva del formulario recibido
+     ---------------------------------------------------------------------- */
+  function normalizeField(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var key = typeof raw.key === 'string' ? raw.key : '';
+    if (!KEY_PATTERN.test(key)) return null;
+    var type = typeof raw.type === 'string' && FIELD_TYPES[raw.type] ? raw.type : '';
+    if (!type) return null;
+    var label = typeof raw.label === 'string' && raw.label.trim() ? raw.label.trim() : 'Pregunta';
+    var field = {
+      key: key,
+      type: type,
+      label: label,
+      required: raw.required === true,
+      help: typeof raw.help === 'string' ? raw.help : '',
+      placeholder: typeof raw.placeholder === 'string' ? raw.placeholder : '',
+      min: finiteNumber(raw.min),
+      max: finiteNumber(raw.max),
+      labels: [],
+      options: []
+    };
+    if (Array.isArray(raw.labels)) {
+      field.labels = raw.labels.filter(function (item) { return typeof item === 'string'; }).slice(0, 2);
+    }
+    if (Array.isArray(raw.options)) {
+      field.options = raw.options.filter(function (item) { return typeof item === 'string' && item.trim() !== ''; }).slice(0, 30);
+    }
+    if (raw.showWhen && typeof raw.showWhen === 'object' && typeof raw.showWhen.key === 'string' && raw.showWhen.key !== '') {
+      var equals = raw.showWhen.equals;
+      if (typeof equals === 'string' || typeof equals === 'number' || typeof equals === 'boolean') {
+        field.showWhen = { key: raw.showWhen.key, equals: equals };
+      }
+    }
+    if (type === 'select' && field.options.length === 0) return null;
+    if (type === 'scale') {
+      var bounds = boundsFor(field);
+      if (bounds.max < bounds.min) return null;
+    }
+    return field;
+  }
+  function normalizeData(raw) {
+    var source = raw && typeof raw === 'object' ? raw : {};
+    var formRaw = source.form && typeof source.form === 'object' ? source.form : {};
+    var fields = [];
+    var seen = {};
+    (Array.isArray(formRaw.fields) ? formRaw.fields : []).forEach(function (item) {
+      var field = normalizeField(item);
+      if (field && !seen[field.key]) {
+        seen[field.key] = true;
+        fields.push(field);
+      }
+    });
+    var roundRaw = source.round && typeof source.round === 'object' ? source.round : {};
+    var responseRaw = source.response && typeof source.response === 'object' ? source.response : null;
+    var response = null;
+    if (responseRaw && responseRaw.answers && typeof responseRaw.answers === 'object' && !Array.isArray(responseRaw.answers)) {
+      response = {
+        submittedAt: str(responseRaw.submittedAt),
+        answers: responseRaw.answers
+      };
+    }
+    return {
+      form: {
+        name: typeof formRaw.name === 'string' ? formRaw.name : '',
+        intro: typeof formRaw.intro === 'string' ? formRaw.intro : '',
+        thanks: typeof formRaw.thanks === 'string' ? formRaw.thanks : '',
+        fields: fields
+      },
+      team: { name: source.team && typeof source.team.name === 'string' ? source.team.name : '' },
+      player: { name: source.player && typeof source.player.name === 'string' ? source.player.name : '' },
+      round: {
+        title: typeof roundRaw.title === 'string' ? roundRaw.title : '',
+        date: str(roundRaw.date).slice(0, 10),
+        status: roundRaw.status === 'closed' ? 'closed' : 'open'
+      },
+      already: source.already === true,
+      response: response
+    };
+  }
+  function boundsFor(field) {
+    var fallback = field && field.type === 'scale' ? { min: 1, max: 10 } : { min: 0, max: 100 };
+    var min = finiteNumber(field ? field.min : null);
+    var max = finiteNumber(field ? field.max : null);
+    if (min === null) min = fallback.min;
+    if (max === null) max = fallback.max;
+    if (max < min) { var temp = min; min = max; max = temp; }
+    return { min: min, max: max };
+  }
+
+  /* ----------------------------------------------------------------------
+     Visibilidad condicional (showWhen), igual que en la app y en Supabase
+     ---------------------------------------------------------------------- */
+  function isFieldVisible(field, answers) {
+    if (!field || !field.showWhen) return true;
+    var showWhen = field.showWhen;
+    if (!showWhen || typeof showWhen !== 'object') return true;
+    var current = answers ? answers[showWhen.key] : undefined;
+    if (typeof showWhen.equals === 'boolean') {
+      var truthy = false;
+      if (typeof current === 'boolean') truthy = current;
+      else if (typeof current === 'number') truthy = current !== 0;
+      else if (typeof current === 'string') truthy = current !== '';
+      else if (current !== null && current !== undefined) truthy = true;
+      return truthy === showWhen.equals;
+    }
+    var currentText = current === null || current === undefined ? '' : String(current);
+    return currentText === String(showWhen.equals);
+  }
+  function visibleFields() {
+    if (!state.data) return [];
+    return state.data.form.fields.filter(function (field) { return isFieldVisible(field, state.answers); });
+  }
+  function findField(key) {
+    if (!state.data) return null;
+    var found = null;
+    state.data.form.fields.forEach(function (field) { if (field.key === key) found = field; });
+    return found;
+  }
+
+  /* ----------------------------------------------------------------------
+     Respuestas: leer, validar, sanear y precargar
+     ---------------------------------------------------------------------- */
+  function collectAnswers() {
+    var out = {};
+    visibleFields().forEach(function (field) {
+      var raw = state.answers[field.key];
+      if (raw === undefined || raw === null) return;
+      if (field.type === 'scale' || field.type === 'number') {
+        if (raw === '') return;
+        var number = Number(raw);
+        if (isFinite(number)) out[field.key] = number;
+      } else if (field.type === 'yesno') {
+        if (typeof raw === 'boolean') out[field.key] = raw;
+      } else if (field.type === 'select') {
+        if (typeof raw === 'string' && raw !== '') out[field.key] = raw;
+      } else if (field.type === 'text' || field.type === 'textarea') {
+        if (typeof raw === 'string') {
+          var trimmed = raw.trim();
+          if (trimmed !== '') out[field.key] = trimmed;
+        }
+      }
+    });
+    return out;
+  }
+  function validateAnswers() {
+    var errors = {};
+    visibleFields().forEach(function (field) {
+      var raw = state.answers[field.key];
+      var required = field.required === true;
+      var missing = raw === undefined || raw === null;
+      if (!missing && (field.type === 'text' || field.type === 'textarea' || field.type === 'select') && typeof raw === 'string' && raw.trim() === '') missing = true;
+      if (missing) {
+        if (required) errors[field.key] = 'Responde a esta pregunta.';
+        return;
+      }
+      if (field.type === 'scale') {
+        var bounds = boundsFor(field);
+        var number = Number(raw);
+        if (!isFinite(number) || Math.floor(number) !== number || number < bounds.min || number > bounds.max) {
+          errors[field.key] = 'Elige un número entero entre ' + fmtNum(bounds.min) + ' y ' + fmtNum(bounds.max) + '.';
+        }
+        return;
+      }
+      if (field.type === 'number') {
+        var bounds2 = boundsFor(field);
+        var number2 = Number(raw);
+        if (raw === '' || !isFinite(number2) || number2 < bounds2.min || number2 > bounds2.max) {
+          errors[field.key] = 'Introduce un número entre ' + fmtNum(bounds2.min) + ' y ' + fmtNum(bounds2.max) + '.';
+        }
+        return;
+      }
+      if (field.type === 'yesno') {
+        if (typeof raw !== 'boolean') errors[field.key] = 'Elige Sí o No.';
+        return;
+      }
+      if (field.type === 'select') {
+        if (typeof raw !== 'string' || field.options.indexOf(raw) === -1) errors[field.key] = 'Elige una opción válida.';
+        return;
+      }
+      if (field.type === 'text' || field.type === 'textarea') {
+        var limit = TEXT_LIMIT[field.type];
+        if (typeof raw !== 'string') errors[field.key] = 'Escribe una respuesta válida.';
+        else if (raw.trim().length > limit) errors[field.key] = 'Máximo ' + limit + ' caracteres.';
+      }
+    });
+    return errors;
+  }
+  function sanitizePrefill(fields, stored) {
+    var out = {};
+    if (!stored || typeof stored !== 'object') return out;
+    fields.forEach(function (field) {
+      if (!Object.prototype.hasOwnProperty.call(stored, field.key)) return;
+      var raw = stored[field.key];
+      if (raw === null || raw === undefined) return;
+      if (field.type === 'scale') {
+        var number = Number(raw);
+        if (isFinite(number) && Math.floor(number) === number) out[field.key] = number;
+      } else if (field.type === 'number') {
+        var number2 = Number(raw);
+        if (isFinite(number2)) out[field.key] = number2;
+      } else if (field.type === 'yesno') {
+        if (typeof raw === 'boolean') out[field.key] = raw;
+      } else if (field.type === 'select') {
+        if (typeof raw === 'string' && field.options.indexOf(raw) !== -1) out[field.key] = raw;
+      } else if (field.type === 'text' || field.type === 'textarea') {
+        if (typeof raw === 'string') out[field.key] = raw;
+      }
+    });
+    return out;
+  }
+
+  /* ----------------------------------------------------------------------
+     Llamadas a Supabase (REST/RPC con fetch)
+     ---------------------------------------------------------------------- */
+  function transportError(kind, status) {
+    var error = new Error(kind);
+    error.kind = kind;
+    if (status) error.status = status;
+    return error;
+  }
+  function businessError(message) {
+    var error = new Error(message);
+    error.kind = 'business';
+    return error;
+  }
+  async function rpcCall(name, body) {
+    if (!state.cfg) throw transportError('network');
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = null;
+    if (controller) {
+      timer = window.setTimeout(function () { try { controller.abort(); } catch (error) {} }, REQUEST_TIMEOUT_MS);
+    }
+    var response;
+    try {
+      response = await fetch(state.cfg.url + '/rest/v1/rpc/' + name, {
+        method: 'POST',
+        headers: {
+          'apikey': state.cfg.key,
+          'Authorization': 'Bearer ' + state.cfg.key,
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(body),
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: controller ? controller.signal : undefined
+      });
+    } catch (error) {
+      if (error && error.name === 'AbortError') throw transportError('timeout');
+      throw transportError('network');
+    } finally {
+      if (timer) window.clearTimeout(timer);
+    }
+    var text = '';
+    try { text = await response.text(); } catch (error) { text = ''; }
+    var parsed = null;
+    if (text) {
+      try { parsed = JSON.parse(text); } catch (error) { parsed = null; }
+    }
+    if (!response.ok) {
+      var detail = parsed && (parsed.message || parsed.error || parsed.hint) ? str(parsed.message || parsed.error || parsed.hint) : '';
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[wellness] ' + name + ': HTTP ' + response.status + (detail ? ' - ' + detail : ''));
+      }
+      throw transportError('http', response.status);
+    }
+    if (!parsed || typeof parsed !== 'object') throw transportError('http', response.status);
+    return parsed;
+  }
+
+  /* ----------------------------------------------------------------------
+     Clasificación de errores para mostrarlos con claridad
+     ---------------------------------------------------------------------- */
+  function errorInfoForBusiness(message) {
+    var text = str(message);
+    if (/desactivado/i.test(text)) {
+      return { title: 'Formulario desactivado', message: text, hint: 'Si crees que es un error, avisa a tu cuerpo técnico.', retry: false, icon: 'lock' };
+    }
+    if (/cerrada/i.test(text)) {
+      return { title: 'Toma cerrada', message: text, hint: 'Si necesitas enviar o corregir tu respuesta, pide a tu cuerpo técnico que reabra la toma.', retry: false, icon: 'lock' };
+    }
+    if (/no es válido|caducado|no tiene preguntas/i.test(text)) {
+      return { title: 'Enlace no válido', message: text, hint: 'Pide un enlace nuevo a tu cuerpo técnico.', retry: false, icon: 'lock' };
+    }
+    return { title: 'No se ha podido cargar', message: text || 'No se ha podido cargar el formulario. Inténtalo de nuevo en unos minutos.', hint: 'Si el problema continúa, pide un enlace nuevo a tu cuerpo técnico.', retry: true, icon: 'alert' };
+  }
+  function errorInfoForTransport(error) {
+    if (error && (error.kind === 'network' || error.kind === 'timeout')) {
+      return {
+        title: 'Sin conexión',
+        message: error.kind === 'timeout'
+          ? 'La conexión ha tardado demasiado. Comprueba tu conexión e inténtalo de nuevo.'
+          : 'No se ha podido conectar con el formulario. Comprueba tu conexión e inténtalo de nuevo.',
+        hint: 'Tus respuestas no se han enviado todavía.',
+        retry: true,
+        icon: 'alert'
+      };
+    }
+    return {
+      title: 'Formulario no disponible',
+      message: 'El formulario no está disponible en este momento. Inténtalo de nuevo en unos minutos.',
+      hint: 'Si el problema continúa, pide un enlace nuevo a tu cuerpo técnico.',
+      retry: true,
+      icon: 'alert'
+    };
+  }
+
+  /* ----------------------------------------------------------------------
+     Carga del formulario
+     ---------------------------------------------------------------------- */
+  async function loadForm() {
+    state.mode = 'loading';
+    state.loadError = null;
+    state.submitError = null;
+    state.errors = {};
+    state.success = null;
+    render();
+    setLive('Cargando tu formulario.');
+    var payload;
+    try {
+      payload = await rpcCall(RPC_GET, { p_token: state.token });
+    } catch (error) {
+      state.loadError = (error && error.kind === 'business') ? errorInfoForBusiness(error.message) : errorInfoForTransport(error);
+      state.mode = 'error';
+      render();
+      scrollTop();
+      focusHeading();
+      setLive(state.loadError.title + '. ' + state.loadError.message);
+      return;
+    }
+    if (!payload || payload.ok !== true) {
+      state.loadError = errorInfoForBusiness(payload && typeof payload.error === 'string' ? payload.error : '');
+      if (!payload || !payload.error) state.loadError = errorInfoForTransport(transportError('http'));
+      state.mode = 'error';
+      render();
+      scrollTop();
+      focusHeading();
+      setLive(state.loadError.title + '. ' + state.loadError.message);
+      return;
+    }
+    var data = normalizeData(payload);
+    if (!data.form.fields.length) {
+      state.loadError = {
+        title: 'Formulario no disponible',
+        message: 'Este formulario no tiene preguntas disponibles. Avisa a tu cuerpo técnico.',
+        hint: 'Pide un enlace nuevo a tu cuerpo técnico.',
+        retry: false,
+        icon: 'alert'
+      };
+      state.mode = 'error';
+      render();
+      scrollTop();
+      focusHeading();
+      setLive(state.loadError.title + '. ' + state.loadError.message);
+      return;
+    }
+    state.data = data;
+    state.submitError = null;
+    state.success = null;
+    state.errors = {};
+    if (data.round.status === 'closed' && data.already) {
+      state.mode = 'readonly';
+      state.answers = data.response && data.response.answers ? data.response.answers : {};
+      render();
+      scrollTop();
+      focusHeading();
+      setLive('Toma cerrada. Mostrando tu respuesta.');
+      return;
+    }
+    state.mode = 'form';
+    state.answers = data.already && data.response ? sanitizePrefill(data.form.fields, data.response.answers) : {};
+    render();
+    scrollTop();
+    setLive('Formulario cargado.');
+  }
+
+  /* ----------------------------------------------------------------------
+     Envío de la respuesta
+     ---------------------------------------------------------------------- */
+  function submitButtonLabel() {
+    return state.data && state.data.already ? 'Actualizar mi respuesta' : 'Enviar mis respuestas';
+  }
+  function setSubmittingUI(busy) {
+    var form = document.getElementById('wellness-form');
+    var button = document.getElementById('wellness-submit');
+    if (form) form.setAttribute('aria-busy', busy ? 'true' : 'false');
+    if (!button) return;
+    button.disabled = busy;
+    button.classList.toggle('is-loading', busy);
+    var label = button.querySelector('.btn-label');
+    if (label) label.textContent = busy ? 'Enviando…' : submitButtonLabel();
+    var spinner = button.querySelector('.btn-spinner');
+    if (spinner) spinner.hidden = !busy;
+  }
+  function demoSubmit() {
+    return new Promise(function (resolve) {
+      window.setTimeout(function () {
+        state.demoCount += 1;
+        resolve({ ok: true, responseId: 'demo_' + state.demoCount, submittedAt: new Date().toISOString() });
+      }, 550);
+    });
+  }
+  async function handleSubmit(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    if (state.submitting || state.mode !== 'form') return;
+
+    var errors = validateAnswers();
+    state.errors = errors;
+    state.submitError = null;
+    if (Object.keys(errors).length) {
+      updateConditionalFields();
+      state.data.form.fields.forEach(function (field) { patchFieldError(field.key); });
+      showErrorSummary(true, 'Revisa las preguntas marcadas antes de enviar.');
+      focusFirstInvalid();
+      setLive('Faltan respuestas obligatorias o hay valores no válidos. Revisa las preguntas marcadas.');
+      return;
+    }
+    showErrorSummary(false);
+    state.submitting = true;
+    setSubmittingUI(true);
+    setLive('Enviando tu respuesta.');
+    var answers = collectAnswers();
+    var wasAlready = Boolean(state.data.already);
+    var result;
+    try {
+      if (state.demo) {
+        result = await demoSubmit();
+      } else {
+        result = await rpcCall(RPC_SUBMIT, { p_token: state.token, p_answers: answers });
+      }
+    } catch (error) {
+      state.submitting = false;
+      state.submitError = submitErrorFromException(error);
+      render();
+      focusSubmitAlert();
+      setLive(state.submitError.message);
+      return;
+    }
+    if (!result || result.ok !== true) {
+      state.submitting = false;
+      var message = result && typeof result.error === 'string' && result.error ? result.error : 'No se ha podido guardar tu respuesta. Inténtalo de nuevo en unos minutos.';
+      state.submitError = submitErrorFromMessage(message);
+      render();
+      focusSubmitAlert();
+      setLive(state.submitError.message);
+      return;
+    }
+    var submittedAt = typeof result.submittedAt === 'string' && result.submittedAt ? result.submittedAt : new Date().toISOString();
+    state.submitting = false;
+    state.submitError = null;
+    state.errors = {};
+    state.data.already = true;
+    state.data.response = { submittedAt: submittedAt, answers: answers };
+    state.success = { updated: wasAlready, submittedAt: submittedAt };
+    state.mode = 'success';
+    render();
+    scrollTop();
+    focusHeading();
+    setLive(wasAlready ? 'Respuesta actualizada.' : 'Respuesta enviada. Gracias.');
+  }
+  function submitErrorFromMessage(message) {
+    return {
+      message: message,
+      reload: /cerrada|desactivado|no es válido|caducado|no tiene preguntas/i.test(message)
+    };
+  }
+  function submitErrorFromException(error) {
+    if (error && error.kind === 'business') return submitErrorFromMessage(error.message || 'No se ha podido guardar tu respuesta. Inténtalo de nuevo en unos minutos.');
+    if (error && error.kind === 'timeout') {
+      return { message: 'La conexión ha tardado demasiado. Comprueba tu conexión e inténtalo de nuevo.', reload: false };
+    }
+    if (error && error.kind === 'network') {
+      return { message: 'No se ha podido enviar tu respuesta. Comprueba tu conexión e inténtalo de nuevo.', reload: false };
+    }
+    return { message: 'El servicio no está disponible en este momento. Inténtalo de nuevo en unos minutos.', reload: false };
+  }
+  function focusSubmitAlert() {
+    var alert = document.getElementById('submit-alert');
+    if (!alert) return;
+    focusNode(alert);
+    if (alert.scrollIntoView) {
+      try { alert.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (error) { alert.scrollIntoView(); }
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     Actualización de estado en el DOM (sin re-renderizar al teclear)
+     ---------------------------------------------------------------------- */
+  function setAnswer(key, value) {
+    state.answers[key] = value;
+    if (state.errors[key]) {
+      delete state.errors[key];
+      patchFieldError(key);
+    }
+    updateConditionalFields();
+    if (!Object.keys(state.errors).length) showErrorSummary(false);
+  }
+  function patchFieldError(key) {
+    var wrapper = app.querySelector('[data-field][data-key="' + key + '"]');
+    if (!wrapper) return;
+    var errorEl = wrapper.querySelector('.field-error');
+    var message = state.errors[key] || '';
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = !message;
+    }
+    if (message) wrapper.classList.add('has-error'); else wrapper.classList.remove('has-error');
+    var inputs = wrapper.querySelectorAll('input, select, textarea');
+    for (var i = 0; i < inputs.length; i += 1) {
+      if (message) inputs[i].setAttribute('aria-invalid', 'true');
+      else inputs[i].removeAttribute('aria-invalid');
+    }
+  }
+  function updateConditionalFields() {
+    if (!state.data || state.mode !== 'form') return;
+    var wrappers = app.querySelectorAll('[data-field]');
+    var lastVisible = null;
+    for (var i = 0; i < wrappers.length; i += 1) {
+      var wrapper = wrappers[i];
+      var key = wrapper.getAttribute('data-key');
+      var field = findField(key);
+      if (!field) continue;
+      var visible = isFieldVisible(field, state.answers);
+      wrapper.hidden = !visible;
+      wrapper.classList.remove('is-last');
+      if (!visible && state.errors[key]) {
+        delete state.errors[key];
+        patchFieldError(key);
+      }
+      if (visible) lastVisible = wrapper;
+    }
+    if (lastVisible) lastVisible.classList.add('is-last');
+    if (!Object.keys(state.errors).length) showErrorSummary(false);
+  }
+  function showErrorSummary(show, text) {
+    var summary = document.getElementById('form-error-summary');
+    if (!summary) return;
+    if (show) {
+      var target = summary.querySelector('.alert-text');
+      if (target) target.textContent = text || 'Revisa las preguntas marcadas antes de enviar.';
+      summary.hidden = false;
+    } else {
+      summary.hidden = true;
+    }
+  }
+  function focusFirstInvalid() {
+    if (!state.data) return;
+    var fields = state.data.form.fields;
+    for (var i = 0; i < fields.length; i += 1) {
+      var key = fields[i].key;
+      if (!state.errors[key]) continue;
+      var wrapper = app.querySelector('[data-field][data-key="' + key + '"]');
+      if (!wrapper || wrapper.hidden) continue;
+      var target = wrapper.querySelector('input, select, textarea');
+      if (target) {
+        focusNode(target);
+        if (wrapper.scrollIntoView) {
+          try { wrapper.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (error) { wrapper.scrollIntoView(); }
+        }
+        return;
+      }
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+     Construcción de la vista: piezas comunes
+     ---------------------------------------------------------------------- */
+  function metaChip(iconName, label, value, sub) {
+    var text = el('span', { class: 'meta-txt' }, [
+      el('span', { class: 'meta-label', text: label }),
+      el('strong', { class: 'meta-value', text: value })
+    ]);
+    if (sub) text.appendChild(el('span', { class: 'meta-sub', text: sub }));
+    return el('span', { class: 'meta-chip' }, [
+      el('span', { class: 'meta-ico' }, [icon(iconName)]),
+      text
+    ]);
+  }
+  function renderHero(mode) {
+    var data = state.data;
+    var form = data.form;
+    var kicker = mode === 'readonly'
+      ? 'TU RESPUESTA DE WELLNESS'
+      : (state.demo ? 'WELLNESS · DEMOSTRACIÓN' : 'CUESTIONARIO DE WELLNESS');
+    var children = [
+      el('span', { class: 'kicker', text: kicker }),
+      el('h1', { tabindex: '-1', text: form.name || 'Wellness' })
+    ];
+    if (form.intro) children.push(el('p', { class: 'hero-intro', text: form.intro }));
+    children.push(el('div', { class: 'meta' }, [
+      metaChip('users', 'Equipo', data.team.name || 'Equipo'),
+      metaChip('user', 'Jugadora', data.player.name || 'Jugadora'),
+      metaChip('calendar', 'Toma', data.round.title || 'Toma', formatRoundDate(data.round.date))
+    ]));
+
+    var banners = [];
+    if (state.demo && mode === 'form') {
+      banners.push(el('div', { class: 'banner banner-demo' }, [
+        icon('info'),
+        el('span', { text: 'Modo demostración. No se envía ni se guarda ningún dato real; puedes probar el formulario con tranquilidad.' })
+      ]));
+    }
+    if (mode === 'readonly') {
+      banners.push(el('div', { class: 'banner banner-closed' }, [
+        icon('lock'),
+        el('span', { text: 'Esta toma está cerrada. Tu respuesta ya no se puede modificar.' })
+      ]));
+    }
+    if (mode === 'form' && data.already) {
+      var stamp = data.response && data.response.submittedAt ? formatSubmittedAt(data.response.submittedAt) : '';
+      banners.push(el('div', { class: 'banner banner-info' }, [
+        icon('check'),
+        el('span', { text: 'Ya has respondido a esta toma. Puedes revisar o corregir tu respuesta mientras siga abierta.' + (stamp ? ' Última respuesta: ' + stamp + '.' : '') })
+      ]));
+    }
+    if (banners.length) children.push(el('div', { class: 'hero-banners' }, banners));
+    return el('header', { class: 'hero card' }, children);
+  }
+  function renderPrivacy() {
+    return el('aside', { class: 'privacy', 'aria-label': 'Privacidad de tus respuestas' }, [
+      el('span', { class: 'privacy-ico' }, [icon('lock')]),
+      el('div', { class: 'privacy-body' }, [
+        el('strong', { class: 'privacy-title', text: 'Solo lo ve el cuerpo técnico' }),
+        el('p', { class: 'privacy-text', text: 'Tus respuestas son datos de salud y se guardan de forma confidencial. Solo las consulta el cuerpo técnico de tu club. No compartas este enlace: es personal.' })
+      ])
+    ]);
+  }
+  function renderFooter() {
+    return el('footer', { class: 'footer' }, [
+      el('strong', { text: 'Huddle7 · Wellness' }),
+      el('span', { text: 'Si este enlace no funciona, pide uno nuevo a tu cuerpo técnico.' })
+    ]);
+  }
+
+  /* ----------------------------------------------------------------------
+     Construcción de la vista: campos
+     ---------------------------------------------------------------------- */
+  function labelParts(field) {
+    return [
+      el('span', { class: 'field-label-text', text: field.label }),
+      el('span', { class: 'badge ' + (field.required ? 'badge-req' : 'badge-opt'), text: field.required ? 'Obligatoria' : 'Opcional' })
+    ];
+  }
+  function buildChoiceGroup(field, uid, options, describedBy) {
+    var classes = field.type === 'yesno' ? 'choices choices-yesno' : 'choices choices-scale';
+    var attrs = {
+      class: classes,
+      role: 'radiogroup',
+      'aria-labelledby': uid + '-label',
+      'aria-required': field.required ? 'true' : null
+    };
+    if (field.type === 'scale') attrs.style = '--cols:' + Math.min(options.length, 5);
+    var wrap = el('div', attrs);
+    options.forEach(function (option, index) {
+      var inputId = uid + '_' + index;
+      var input = el('input', {
+        class: 'choice-input',
+        type: 'radio',
+        name: 'w_' + field.key,
+        id: inputId,
+        value: option.value,
+        checked: option.checked,
+        required: field.required,
+        'aria-describedby': describedBy || null
+      });
+      if (field.required) input.setAttribute('aria-required', 'true');
+      input.addEventListener('change', function () {
+        if (input.checked) setAnswer(field.key, option.parsed);
+      });
+      wrap.appendChild(el('label', { class: 'choice-btn', for: inputId }, [
+        input,
+        el('span', { class: 'choice-face' }, [el('span', { class: 'choice-label', text: option.label })])
+      ]));
+    });
+    return wrap;
+  }
+  function renderField(field) {
+    var uid = 'wf_' + field.key;
+    var helpId = field.help ? uid + '-help' : '';
+    var errorId = uid + '-error';
+    var label = labelParts(field);
+    var help = field.help ? el('p', { class: 'field-help', id: helpId, text: field.help }) : null;
+    var error = el('p', { class: 'field-error', id: errorId, hidden: true });
+
+    if (field.type === 'scale') {
+      var bounds = boundsFor(field);
+      var min = Math.ceil(bounds.min);
+      var max = Math.floor(bounds.max);
+      if (!isFinite(min) || !isFinite(max) || max < min) { min = 1; max = 10; }
+      var count = max - min + 1;
+      var labelsId = field.labels.length ? uid + '-labels' : '';
+      var describedBy = [helpId, labelsId, errorId].filter(Boolean).join(' ');
+      var ends = field.labels.length ? el('div', { class: 'scale-ends', id: labelsId || null }, [
+        el('span', { text: field.labels[0] }),
+        field.labels.length > 1 ? el('span', { text: field.labels[1] }) : null
+      ]) : null;
+      if (count <= 10) {
+        var options = [];
+        for (var value = min; value <= max; value += 1) {
+          options.push({ value: String(value), label: String(value), parsed: value, checked: state.answers[field.key] === value });
+        }
+        return el('fieldset', { class: 'field', 'data-field': '1', 'data-key': field.key }, [
+          el('legend', { class: 'field-label', id: uid + '-label' }, label),
+          help,
+          buildChoiceGroup(field, uid, options, describedBy),
+          ends,
+          error
+        ]);
+      }
+      var current = state.answers[field.key];
+      var hasValue = typeof current === 'number' && isFinite(current);
+      var range = el('input', {
+        class: 'range',
+        type: 'range',
+        id: uid,
+        min: String(min),
+        max: String(max),
+        step: '1',
+        value: String(hasValue ? current : min),
+        required: field.required,
+        'aria-required': field.required ? 'true' : null,
+        'aria-describedby': describedBy
+      });
+      range.value = String(hasValue ? current : min);
+      var output = el('output', {
+        class: 'range-value ' + (hasValue ? 'is-answered' : 'is-empty'),
+        for: uid,
+        text: hasValue ? String(current) : 'Sin responder'
+      });
+      range.addEventListener('input', function () {
+        var next = Number(range.value);
+        output.textContent = String(next);
+        output.className = 'range-value is-answered';
+        setAnswer(field.key, next);
+      });
+      return el('div', { class: 'field', 'data-field': '1', 'data-key': field.key }, [
+        el('label', { class: 'field-label', id: uid + '-label', for: uid }, label),
+        help,
+        el('div', { class: 'range-wrap' }, [range, output]),
+        ends,
+        error
+      ]);
+    }
+
+    if (field.type === 'yesno') {
+      var ynDescribed = [helpId, errorId].filter(Boolean).join(' ');
+      var ynOptions = [
+        { value: 'true', label: 'Sí', parsed: true, checked: state.answers[field.key] === true },
+        { value: 'false', label: 'No', parsed: false, checked: state.answers[field.key] === false }
+      ];
+      return el('fieldset', { class: 'field', 'data-field': '1', 'data-key': field.key }, [
+        el('legend', { class: 'field-label', id: uid + '-label' }, label),
+        help,
+        buildChoiceGroup(field, uid, ynOptions, ynDescribed),
+        error
+      ]);
+    }
+
+    var described = [helpId, errorId].filter(Boolean).join(' ');
+    var control;
+    if (field.type === 'select') {
+      var select = el('select', {
+        class: 'input',
+        id: uid,
+        required: field.required,
+        'aria-required': field.required ? 'true' : null,
+        'aria-describedby': described,
+        autocomplete: 'off'
+      });
+      select.appendChild(el('option', { value: '', text: 'Elige una opción' }));
+      field.options.forEach(function (option) { select.appendChild(el('option', { value: option, text: option })); });
+      select.value = typeof state.answers[field.key] === 'string' ? state.answers[field.key] : '';
+      select.addEventListener('change', function () { setAnswer(field.key, select.value); });
+      control = el('div', { class: 'select-wrap' }, [select, el('span', { class: 'select-arrow' }, [icon('chevron')])]);
+    } else if (field.type === 'number') {
+      var numberBounds = boundsFor(field);
+      var numberAttrs = {
+        class: 'input',
+        type: 'number',
+        inputmode: 'decimal',
+        step: 'any',
+        id: uid,
+        placeholder: field.placeholder || 'Escribe un número',
+        required: field.required,
+        'aria-required': field.required ? 'true' : null,
+        'aria-describedby': described,
+        autocomplete: 'off'
+      };
+      if (numberBounds.min !== null) numberAttrs.min = String(numberBounds.min);
+      if (numberBounds.max !== null) numberAttrs.max = String(numberBounds.max);
+      var numberInput = el('input', numberAttrs);
+      if (typeof state.answers[field.key] === 'number' || typeof state.answers[field.key] === 'string') {
+        numberInput.value = String(state.answers[field.key]);
+      }
+      numberInput.addEventListener('input', function () { setAnswer(field.key, numberInput.value); });
+      control = numberInput;
+    } else if (field.type === 'text') {
+      var textInput = el('input', {
+        class: 'input',
+        type: 'text',
+        id: uid,
+        maxlength: String(TEXT_LIMIT.text),
+        placeholder: field.placeholder || '',
+        required: field.required,
+        'aria-required': field.required ? 'true' : null,
+        'aria-describedby': described,
+        autocomplete: 'off',
+        autocapitalize: 'sentences'
+      });
+      if (typeof state.answers[field.key] === 'string') textInput.value = state.answers[field.key];
+      textInput.addEventListener('input', function () { setAnswer(field.key, textInput.value); });
+      control = textInput;
+    } else {
+      var textarea = el('textarea', {
+        class: 'input',
+        id: uid,
+        rows: '3',
+        maxlength: String(TEXT_LIMIT.textarea),
+        placeholder: field.placeholder || '',
+        required: field.required,
+        'aria-required': field.required ? 'true' : null,
+        'aria-describedby': described,
+        autocomplete: 'off'
+      });
+      if (typeof state.answers[field.key] === 'string') textarea.value = state.answers[field.key];
+      textarea.addEventListener('input', function () { setAnswer(field.key, textarea.value); });
+      control = textarea;
+    }
+    return el('div', { class: 'field', 'data-field': '1', 'data-key': field.key }, [
+      el('label', { class: 'field-label', id: uid + '-label', for: uid }, label),
+      help,
+      control,
+      error
+    ]);
+  }
+
+  /* ----------------------------------------------------------------------
+     Vistas
+     ---------------------------------------------------------------------- */
+  function renderLoading() {
+    return el('div', { class: 'view' }, [
+      el('section', { class: 'card loading-card', role: 'status' }, [
+        el('span', { class: 'spinner', 'aria-hidden': 'true' }),
+        el('p', { class: 'loading-title', text: 'Cargando tu formulario…' }),
+        el('p', { class: 'loading-sub', text: 'Esto solo tarda un momento.' })
+      ]),
+      renderFooter()
+    ]);
+  }
+  function renderError() {
+    var info = state.loadError || { title: 'No se ha podido cargar', message: 'No se ha podido cargar el formulario. Inténtalo de nuevo en unos minutos.', hint: '', retry: true, icon: 'alert' };
+    var actions = null;
+    if (info.retry) {
+      actions = el('div', { class: 'panel-actions' }, [
+        el('button', {
+          type: 'button',
+          class: 'btn btn-primary btn-wide',
+          on: { click: function () { loadForm(); } }
+        }, [icon('refresh'), 'Reintentar'])
+      ]);
+    }
+    return el('div', { class: 'view' }, [
+      el('section', { class: 'panel card', role: 'alert' }, [
+        el('span', { class: 'status-icon is-error' }, [icon(info.icon || 'alert')]),
+        el('span', { class: 'kicker', text: 'WELLNESS · HUDDLE7' }),
+        el('h1', { tabindex: '-1', text: info.title || 'No se ha podido cargar' }),
+        el('p', { class: 'panel-message', text: info.message || 'No se ha podido cargar el formulario. Inténtalo de nuevo en unos minutos.' }),
+        info.hint ? el('p', { class: 'panel-hint', text: info.hint }) : null,
+        actions
+      ]),
+      renderFooter()
+    ]);
+  }
+  function renderFormView() {
+    var data = state.data;
+    var form = data.form;
+    var view = el('div', { class: 'view' });
+    view.appendChild(renderHero('form'));
+
+    var formEl = el('form', {
+      class: 'card form-card',
+      id: 'wellness-form',
+      novalidate: true,
+      autocomplete: 'off',
+      on: { submit: handleSubmit }
+    });
+
+    if (state.submitError) {
+      var alertBody = [el('p', { class: 'alert-text', text: state.submitError.message })];
+      if (state.submitError.reload) {
+        alertBody.push(el('div', { class: 'alert-actions' }, [
+          el('button', {
+            type: 'button',
+            class: 'btn btn-ghost btn-small',
+            on: { click: function () { loadForm(); } }
+          }, ['Recargar formulario'])
+        ]));
+      }
+      formEl.appendChild(el('div', { class: 'alert alert-error', id: 'submit-alert', role: 'alert', tabindex: '-1' }, [
+        el('span', { class: 'alert-ico' }, [icon('alert')]),
+        el('div', { class: 'alert-body' }, alertBody)
+      ]));
+    }
+
+    formEl.appendChild(el('div', { class: 'alert alert-error', id: 'form-error-summary', role: 'alert', tabindex: '-1', hidden: true }, [
+      el('span', { class: 'alert-ico' }, [icon('alert')]),
+      el('div', { class: 'alert-body' }, [
+        el('p', { class: 'alert-text', text: 'Revisa las preguntas marcadas antes de enviar.' })
+      ])
+    ]));
+
+    var fieldsWrap = el('div', { class: 'fields' });
+    form.fields.forEach(function (field) {
+      var node = renderField(field);
+      if (node) fieldsWrap.appendChild(node);
+    });
+    formEl.appendChild(fieldsWrap);
+
+    var already = Boolean(data.already);
+    formEl.appendChild(el('div', { class: 'form-foot' }, [
+      renderPrivacy(),
+      el('button', { type: 'submit', class: 'btn btn-primary btn-wide', id: 'wellness-submit' }, [
+        el('span', { class: 'btn-spinner', hidden: true, 'aria-hidden': 'true' }),
+        el('span', { class: 'btn-label', text: already ? 'Actualizar mi respuesta' : 'Enviar mis respuestas' }),
+        icon('send', 'btn-send')
+      ]),
+      already ? el('p', { class: 'form-hint', text: 'Puedes corregir tu respuesta mientras la toma siga abierta.' }) : null
+    ]));
+
+    view.appendChild(formEl);
+    view.appendChild(renderFooter());
+    return view;
+  }
+  function renderSuccessView() {
+    var data = state.data;
+    var success = state.success || { updated: false, submittedAt: '' };
+    var thanks = data.form.thanks || 'Gracias. Tu respuesta se ha guardado.';
+    var stamp = formatSubmittedAt(success.submittedAt);
+    var isOpen = data.round.status === 'open';
+    var actions = null;
+    if (isOpen) {
+      var actionChildren = [
+        el('button', {
+          type: 'button',
+          class: 'btn btn-primary btn-wide',
+          on: { click: function () { updateResponse(); } }
+        }, [icon('refresh'), 'Actualizar mi respuesta'])
+      ];
+      if (state.demo) {
+        actionChildren.push(el('button', {
+          type: 'button',
+          class: 'btn btn-ghost btn-wide',
+          on: { click: function () { resetDemo(); } }
+        }, ['Empezar de nuevo']));
+      }
+      actions = el('div', { class: 'panel-actions' }, actionChildren);
+    }
+    return el('div', { class: 'view' }, [
+      el('section', { class: 'panel card panel-success' }, [
+        el('span', { class: 'status-icon is-success' }, [icon('check')]),
+        el('span', { class: 'kicker', text: success.updated ? 'RESPUESTA ACTUALIZADA' : 'RESPUESTA REGISTRADA' }),
+        el('h1', { tabindex: '-1', text: success.updated ? 'Respuesta actualizada' : 'Respuesta enviada' }),
+        el('p', { class: 'panel-message panel-thanks', text: thanks }),
+        stamp ? el('p', { class: 'panel-stamp' }, [icon('check'), 'Guardada el ' + stamp]) : null,
+        el('p', { class: 'success-meta', text: [data.team.name || 'Equipo', data.player.name || 'Jugadora', data.round.title || 'Toma'].join(' · ') }),
+        state.demo ? el('p', { class: 'panel-hint', text: 'Modo demostración: no se ha enviado ni guardado ningún dato real.' }) : null,
+        actions,
+        isOpen ? el('p', { class: 'panel-hint', text: 'Puedes corregir tu respuesta mientras la toma siga abierta.' }) : null
+      ]),
+      renderPrivacy(),
+      renderFooter()
+    ]);
+  }
+  function answerPreview(field, value) {
+    if (value === undefined || value === null || value === '') return null;
+    if (field.type === 'scale') {
+      var bounds = boundsFor(field);
+      var labels = field.labels.length
+        ? (field.labels.length > 1 ? field.labels[0] + ' – ' + field.labels[1] : field.labels[0])
+        : '';
+      return { value: fmtNum(Number(value)) + ' / ' + fmtNum(bounds.max), sub: labels, multiline: false };
+    }
+    if (field.type === 'yesno') return { value: value === true ? 'Sí' : 'No', sub: '', multiline: false };
+    if (field.type === 'number') return { value: fmtNum(Number(value)), sub: '', multiline: false };
+    return { value: String(value), sub: '', multiline: field.type === 'textarea' };
+  }
+  function renderAnswerSummary(fields, answers) {
+    var rows = [];
+    var source = answers && typeof answers === 'object' ? answers : {};
+    fields.forEach(function (field) {
+      var has = Object.prototype.hasOwnProperty.call(source, field.key);
+      var visible = isFieldVisible(field, source);
+      if (!visible && !has) return;
+      var raw = has ? source[field.key] : undefined;
+      var preview = answerPreview(field, raw);
+      var body;
+      if (!preview) body = el('div', { class: 'answer-empty', text: 'Sin respuesta' });
+      else if (preview.multiline) body = el('div', { class: 'answer-value answer-text', text: preview.value });
+      else body = el('div', { class: 'answer-value', text: preview.value });
+      rows.push(el('div', { class: 'answer-row' }, [
+        el('div', { class: 'answer-label', text: field.label }),
+        body,
+        preview && preview.sub ? el('div', { class: 'answer-sub', text: preview.sub }) : null
+      ]));
+    });
+    if (!rows.length) return el('p', { class: 'answer-empty', text: 'No se registraron respuestas.' });
+    return el('div', { class: 'answer-list' }, rows);
+  }
+  function renderReadonlyView() {
+    var data = state.data;
+    var response = data.response || { submittedAt: '', answers: {} };
+    var stamp = formatSubmittedAt(response.submittedAt);
+    var view = el('div', { class: 'view' });
+    view.appendChild(renderHero('readonly'));
+    view.appendChild(el('section', { class: 'card summary-card' }, [
+      el('div', { class: 'summary-head' }, [
+        el('span', { class: 'summary-ico' }, [icon('check')]),
+        el('div', { class: 'summary-head-txt' }, [
+          el('h2', { text: 'Tu respuesta' }),
+          stamp ? el('p', { class: 'summary-stamp', text: 'Registrada el ' + stamp }) : null
+        ])
+      ]),
+      renderAnswerSummary(data.form.fields, response.answers || {}),
+      data.form.thanks ? el('p', { class: 'summary-thanks', text: data.form.thanks }) : null
+    ]));
+    view.appendChild(renderPrivacy());
+    view.appendChild(renderFooter());
+    return view;
+  }
+
+  /* ----------------------------------------------------------------------
+     Render principal
+     ---------------------------------------------------------------------- */
+  function updateDocumentTitle() {
+    var base = 'Wellness · Huddle7';
+    if (state.data && state.data.form && state.data.form.name) {
+      document.title = state.data.form.name + ' · ' + base;
+    } else if (state.mode === 'error' && state.loadError && state.loadError.title) {
+      document.title = state.loadError.title + ' · ' + base;
+    } else {
+      document.title = base;
+    }
+  }
+  function render() {
+    clear(app);
+    app.setAttribute('data-mode', state.mode);
+    app.setAttribute('aria-busy', state.mode === 'loading' || state.submitting ? 'true' : 'false');
+    var view;
+    if (state.mode === 'loading') view = renderLoading();
+    else if (state.mode === 'error') view = renderError();
+    else if (state.mode === 'form' && state.data) view = renderFormView();
+    else if (state.mode === 'success' && state.data) view = renderSuccessView();
+    else if (state.mode === 'readonly' && state.data) view = renderReadonlyView();
+    else view = renderError();
+    app.appendChild(view);
+    if (state.mode === 'form') updateConditionalFields();
+    updateDocumentTitle();
+  }
+
+  function updateResponse() {
+    if (state.demo) {
+      state.mode = 'form';
+      state.errors = {};
+      state.submitError = null;
+      state.success = null;
+      render();
+      scrollTop();
+      setLive('Puedes editar tu respuesta.');
+      return;
+    }
+    loadForm();
+  }
+  function resetDemo() {
+    state.answers = {};
+    state.errors = {};
+    state.submitError = null;
+    state.success = null;
+    state.data = buildDemoData();
+    state.mode = 'form';
+    render();
+    scrollTop();
+    setLive('Formulario de demostración reiniciado.');
+  }
+
+  /* ----------------------------------------------------------------------
+     Datos de ejemplo para ?demo=1 (sin red)
+     ---------------------------------------------------------------------- */
+  var DEMO_FIELDS = [
+    { id: 'wf_fatigue', key: 'fatigue', label: 'Fatiga física', type: 'scale', required: true, min: 1, max: 10, labels: ['Fresca', 'Agotada'], help: '1 = fresca · 10 = agotada. Cómo te encuentras hoy.' },
+    { id: 'wf_rpe', key: 'rpe', label: 'Esfuerzo percibido (RPE)', type: 'scale', required: true, min: 1, max: 10, labels: ['Suave', 'Máximo'], help: '1 = suave · 10 = máximo. Esfuerzo de la última sesión o partido.' },
+    { id: 'wf_sleep', key: 'sleep', label: 'Calidad del sueño', type: 'scale', required: true, min: 1, max: 5, labels: ['Muy mala', 'Muy buena'], help: '1 = muy mala · 5 = muy buena.' },
+    { id: 'wf_discomfort', key: 'discomfort', label: '¿Tienes alguna molestia o dolor?', type: 'yesno', required: true, help: 'Marca Sí si notas alguna molestia, aunque sea leve.' },
+    { id: 'wf_discomfortNote', key: 'discomfortNote', label: 'Zona y detalle de la molestia', type: 'textarea', required: false, placeholder: 'Ej. gemelo derecho, molestia al correr', help: 'Opcional. Indica dónde y desde cuándo.', showWhen: { key: 'discomfort', equals: true } },
+    { id: 'wf_period', key: 'period', label: '¿Ha venido la regla?', type: 'yesno', required: false, help: 'Opcional. Solo se usa para el seguimiento del ciclo; puedes omitirla.' },
+    { id: 'wf_hours', key: 'hours', label: 'Horas de sueño', type: 'number', required: false, min: 0, max: 14, placeholder: 'Ej. 7', help: 'Opcional. Horas que has dormido la última noche.' },
+    { id: 'wf_mood', key: 'mood', label: '¿Cómo te sientes anímicamente?', type: 'select', required: false, options: ['Bien', 'Regular', 'Mal'] },
+    { id: 'wf_comment', key: 'comment', label: '¿Algo más que quieras contarnos?', type: 'text', required: false, placeholder: 'Opcional', help: 'Opcional. Cualquier detalle que ayude al cuerpo técnico.' }
+  ];
+  function buildDemoData() {
+    return normalizeData({
+      form: {
+        name: 'Wellness de equipo',
+        intro: 'Cuestionario breve para cuidar la carga y la recuperación del equipo. Responde con sinceridad: solo lo ve el cuerpo técnico.',
+        thanks: 'Gracias. Tu respuesta ayuda a ajustar la carga y cuidar al equipo.',
+        fields: DEMO_FIELDS
+      },
+      team: { name: 'Equipo Demo' },
+      player: { name: 'Jugadora Demo' },
+      round: { title: 'Toma de ejemplo', date: todayDate(), status: 'open' },
+      already: false,
+      response: null
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     Arranque
+     ---------------------------------------------------------------------- */
+  function boot() {
+    var params = new URLSearchParams(window.location.search);
+    var demoParam = params.get('demo');
+    var demo = demoParam === '1' || demoParam === 'true' || demoParam === '';
+    if (demo) {
+      state.demo = true;
+      state.token = '';
+      state.data = buildDemoData();
+      state.answers = {};
+      state.mode = 'form';
+      render();
+      return;
+    }
+    state.demo = false;
+    state.cfg = readConfig();
+    state.token = str(params.get('token')).trim();
+    if (!state.cfg) {
+      state.loadError = {
+        title: 'Enlace no activado',
+        message: 'Este enlace no está activado. Pide a tu cuerpo técnico un enlace nuevo o ábrelo desde el mensaje de WhatsApp que te enviaron.',
+        hint: 'Comprueba que has abierto el enlace completo. Si el problema continúa, avisa a tu cuerpo técnico.',
+        retry: false,
+        icon: 'lock'
+      };
+      state.mode = 'error';
+      render();
+      focusHeading();
+      setLive(state.loadError.title + '. ' + state.loadError.message);
+      return;
+    }
+    if (!state.token || state.token.length > 256) {
+      state.loadError = {
+        title: 'Enlace incompleto',
+        message: 'Este enlace no es válido. Falta el código del formulario o está incompleto. Pide un enlace nuevo a tu cuerpo técnico.',
+        hint: 'Abre el enlace desde el mensaje de WhatsApp que te enviaron.',
+        retry: false,
+        icon: 'lock'
+      };
+      state.mode = 'error';
+      render();
+      focusHeading();
+      setLive(state.loadError.title + '. ' + state.loadError.message);
+      return;
+    }
+    loadForm();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
