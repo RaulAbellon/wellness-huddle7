@@ -870,13 +870,13 @@ textarea.input{min-height:112px;resize:vertical}
   function errorInfoForBusiness(message) {
     var text = str(message);
     if (/desactivado/i.test(text)) {
-      return { title: 'Formulario desactivado', message: text, hint: 'Si crees que es un error, avisa a tu cuerpo técnico.', retry: false, icon: 'lock' };
+      return { title: 'Formulario desactivado', message: text, hint: 'Puedes volver a intentarlo más tarde con este mismo enlace.', retry: false, icon: 'lock' };
     }
     if (/cerrada/i.test(text)) {
-      return { title: 'Toma cerrada', message: text, hint: 'Si necesitas enviar o corregir tu respuesta, pide a tu cuerpo técnico que reabra la toma.', retry: false, icon: 'lock' };
+      return { title: 'Toma cerrada', message: text, hint: 'Cuando el cuerpo técnico la reabra, este mismo enlace volverá a funcionar.', retry: false, icon: 'lock' };
     }
     if (/no es válido|caducado|no tiene preguntas/i.test(text)) {
-      return { title: 'Enlace no válido', message: text, hint: 'Pide un enlace nuevo a tu cuerpo técnico.', retry: false, icon: 'lock' };
+      return { title: 'Enlace no válido', message: text, hint: 'Comprueba que has abierto el enlace completo desde el mensaje de WhatsApp.', retry: false, icon: 'lock' };
     }
     return { title: 'No se ha podido cargar', message: text || 'No se ha podido cargar el formulario. Inténtalo de nuevo en unos minutos.', hint: 'Si el problema continúa, pide un enlace nuevo a tu cuerpo técnico.', retry: true, icon: 'alert' };
   }
