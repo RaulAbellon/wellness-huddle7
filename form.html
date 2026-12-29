@@ -379,8 +379,9 @@ textarea.input{min-height:112px;resize:vertical}
      - Sin dependencias externas ni build. Todo va inline.
      - La configuración de Supabase llega en #cfg=base64url({url,key}) o en
        window.HUDDLE7_WELLNESS_CONFIG = { url, key }.
-     - La clave debe ser la publicable (anon/publishable). Nunca service_role.
-     - La página no guarda la clave ni el token en localStorage ni los muestra.
+     - La clave debe ser la publicable (anon/publishable). Nunca una clave
+       secreta de servidor.
+     - La página no guarda la clave ni el token en el navegador ni los muestra.
      ====================================================================== */
 
   var RPC_GET = 'get_wellness_public_form';
